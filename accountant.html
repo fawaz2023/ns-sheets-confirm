@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NorthStar Data Advisory — Accounts &amp; Zoho Verification</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%2312294A' stroke='%23C39A5B' stroke-width='3'/><polygon points='32,8 38,32 32,27 26,32' fill='%23C39A5B'/><polygon points='32,56 38,32 32,37 26,32' fill='%23F8F7F2'/></svg>">
+
+  <!-- Typography: Playfair Display, Montserrat & Noto Sans Malayalam -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       NORTHSTAR DATA ADVISORY — BRAND SYSTEM
+       Navy: #12294A | Gold (borders/icons/bars): #C39A5B
+       Bronze-Gold (small text >= 4.9:1): #8A6620 | Warm Off-White: #F8F7F2
+       ========================================================================== */
+    :root {
+      --navy:        #12294A;
+      --navy-dark:   #0A192F;
+      --navy-tint:   rgba(18, 41, 74, 0.04);
+      --navy-border: rgba(18, 41, 74, 0.13);
+
+      --gold:        #C39A5B;
+      --gold-tint:   rgba(195, 154, 91, 0.12);
+      --gold-light:  #E5D2B0;
+      --bronze:      #8A6620;
+
+      --bg:          #F8F7F2;
+      --card:        #FFFFFF;
+      --text:        #12294A;
+      --muted:       #4F6174;
+      --subtle:      #5C6D80;
+      --border:      #E6E2D8;
+
+      --success:     #1E7E4E;
+      --success-bg:  rgba(30, 126, 78, 0.09);
+      --warn:        #8A5A00;
+      --warn-bg:     #FFF8E6;
+      --warn-border: #F2D184;
+
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --sans:  'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Malayalam', sans-serif;
+
+      --r-sm:   8px;
+      --r-md:   14px;
+      --r-lg:   18px;
+      --r-full: 9999px;
+
+      --shadow-card: 0 4px 14px rgba(18, 41, 74, 0.045), 0 1px 3px rgba(18, 41, 74, 0.025);
+      --shadow-hover: 0 8px 22px rgba(18, 41, 74, 0.08), 0 2px 6px rgba(18, 41, 74, 0.03);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-bottom: 112px;
+    }
+
+    .offline-banner {
+      display: none;
+      background-color: var(--warn-bg);
+      color: var(--warn);
+      border-bottom: 1px solid var(--warn-border);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .test-bar {
+      display: none;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 16px;
+      font-size: 0.78rem;
+    }
+    .test-bar.show { display: block; }
+    .test-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .test-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .test-bar-title { font-weight: 700; color: var(--gold-light); }
+    .test-bar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .test-pill-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .test-pill-btn:hover { background: rgba(195, 154, 91, 0.35); border-color: var(--gold); }
+    .test-pill-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .test-jumps { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .prog-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: rgba(195, 154, 91, 0.2);
+      z-index: 200;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--bronze));
+      transition: width 0.35s var(--ease);
+    }
+
+    header.site-header {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .h-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo-img {
+      height: 38px;
+      width: auto;
+      max-width: 210px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .logo-fallback { display: none; flex-direction: column; }
+    .logo-fallback .brand { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+    .logo-fallback .sub { font-size: 9px; font-weight: 700; color: var(--bronze); letter-spacing: 0.14em; text-transform: uppercase; }
+
+    .h-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .client-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      background-color: var(--navy-tint);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--r-full);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .save-ind {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--r-full);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.25s ease;
+    }
+
+    .save-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--gold); flex-shrink: 0; }
+    .save-ind.synced { color: var(--success); border-color: rgba(30, 126, 78, 0.25); background-color: var(--success-bg); }
+    .save-ind.synced .save-dot { background-color: var(--success); }
+    .save-ind.syncing .save-dot { background-color: var(--gold); animation: pulse 1s infinite alternate; }
+    .save-ind.pending { color: var(--warn); border-color: var(--warn-border); background-color: var(--warn-bg); }
+    .save-ind.pending .save-dot { background-color: var(--warn); }
+
+    @keyframes pulse {
+      0%   { opacity: 0.35; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .prog-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .prog-label { font-size: 0.76rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.08em; text-transform: uppercase; }
+    .session-tag { font-size: 0.7rem; color: var(--subtle); font-weight: 500; }
+
+    main { width: 100%; max-width: 780px; margin: 0 auto; padding: 6px 20px 24px; flex: 1; }
+
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.24s var(--ease), transform 0.24s var(--ease);
+    }
+    .screen.active { display: block; }
+    .screen.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .recovery-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--success-bg);
+      border: 1px solid rgba(30, 126, 78, 0.25);
+      border-radius: var(--r-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+    .recovery-banner.show { display: flex; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 24px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--r-full);
+      padding: 3px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--warn);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .intro-title { font-family: var(--serif); font-size: 1.55rem; color: var(--navy); line-height: 1.28; margin-bottom: 10px; }
+    .intro-desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; line-height: 1.65; }
+
+    .intro-meta {
+      display: flex;
+      gap: 12px 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+    }
+    .intro-meta span { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .intro-meta strong { color: var(--navy); }
+
+    .field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+    .name-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .name-input:focus { border-color: var(--gold); background: #FFFFFF; }
+
+    .q-head-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .q-num { font-size: 0.76rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.08em; text-transform: uppercase; }
+    .q-rule { font-size: 0.72rem; font-weight: 600; color: var(--navy); background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); padding: 3px 10px; }
+    .q-title { font-family: var(--serif); font-size: 1.32rem; color: var(--navy); line-height: 1.32; margin-bottom: 12px; }
+    @media (min-width: 640px) { .q-title { font-size: 1.48rem; } }
+
+    .q-stats { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-stat { background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); padding: 3px 10px; font-size: 0.72rem; font-weight: 600; color: var(--navy); }
+    .q-stat.alert { background: var(--gold-tint); border-color: var(--gold-light); color: var(--bronze); }
+
+    .q-ctx {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+      padding: 13px 15px;
+      background: var(--bg);
+      border-radius: var(--r-sm);
+      border-left: 3px solid var(--gold);
+    }
+    .q-ctx strong { color: var(--navy); font-weight: 600; }
+    .q-ctx p + p { margin-top: 8px; }
+    .q-ctx code { background: rgba(18,41,74,0.07); padding: 1px 5px; border-radius: 4px; font-size: 0.82rem; color: var(--navy); }
+
+    .tiles-head { font-size: 0.74rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+
+    .tiles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 580px) { .tiles-grid { grid-template-columns: 1fr; } }
+
+    .tile {
+      position: relative;
+      min-height: 62px;
+      padding: 14px 38px 14px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      cursor: pointer;
+      background: var(--card);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    }
+    .tile:hover, .tile:focus-visible { border-color: var(--gold); box-shadow: var(--shadow-hover); transform: translate3d(0, -1px, 0); outline: none; }
+    .tile.selected { border-color: var(--gold); background-color: var(--gold-tint); box-shadow: 0 0 0 1px var(--gold); }
+    .tile.discuss-tile { border-style: dashed; background-color: rgba(248, 247, 242, 0.8); }
+    .tile.discuss-tile.selected { border-style: solid; background-color: var(--gold-tint); }
+
+    .t-icon { font-size: 1.15rem; line-height: 1.2; flex-shrink: 0; }
+    .t-body { flex: 1; min-width: 0; }
+    .t-title { font-size: 0.88rem; font-weight: 600; color: var(--navy); line-height: 1.38; margin-bottom: 3px; }
+    .t-sub { font-size: 0.77rem; color: var(--muted); line-height: 1.45; }
+    .t-badge { display: inline-block; margin-top: 6px; background: var(--navy); color: #FFFFFF; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: var(--r-full); letter-spacing: 0.04em; text-transform: uppercase; }
+    .t-badge.gold { background: var(--bronze); }
+
+    .t-check {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+    .tile.is-single .t-check { border-radius: 50%; }
+    .tile.selected .t-check { background: var(--navy); border-color: var(--navy); }
+    .t-check svg { opacity: 0; transition: opacity 0.14s ease; }
+    .tile.selected .t-check svg { opacity: 1; }
+
+    .ot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .ot-label { font-size: 0.76rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; text-transform: uppercase; }
+    .ot-lang { font-size: 0.72rem; font-weight: 600; color: var(--bronze); }
+    .ot {
+      width: 100%;
+      min-height: 86px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      resize: vertical;
+      line-height: 1.55;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .ot:focus { border-color: var(--gold); background: #FFFFFF; }
+
+    footer.nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(248, 247, 242, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      z-index: 150;
+    }
+    .nav-inner { max-width: 780px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .btn-group { display: flex; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 20px; border-radius: var(--r-md); font-family: var(--sans); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; outline: none; transition: all 0.16s ease; }
+    .btn-primary { background: var(--navy); color: #FFFFFF; box-shadow: 0 3px 10px rgba(18, 41, 74, 0.16); }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-secondary { background: #FFFFFF; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--gold); }
+    .btn-skip { background: transparent; color: var(--muted); font-size: 0.84rem; padding: 10px 12px; }
+    .btn-skip:hover { color: var(--navy); text-decoration: underline; }
+    .kbd-hint { display: none; font-size: 0.7rem; color: rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.16); padding: 2px 6px; border-radius: 4px; }
+    @media (min-width: 768px) { .kbd-hint { display: inline-block; } }
+
+    .verify-box { border-radius: var(--r-md); padding: 13px 15px; font-size: 0.84rem; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .verify-box.checking { background: var(--navy-tint); border: 1px solid var(--navy-border); color: var(--navy); }
+    .verify-box.verified { background: var(--success-bg); border: 1.5px solid rgba(30, 126, 78, 0.35); color: var(--success); }
+    .verify-box.warning { background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn); }
+
+    .done-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .btn-wa { background: #1B9E4B; color: #FFFFFF; min-height: 44px; padding: 10px 18px; border-radius: var(--r-md); font-family: var(--sans); font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 7px; }
+    .btn-retry { background: var(--navy); color: #FFFFFF; min-height: 36px; padding: 6px 14px; border-radius: var(--r-full); font-family: var(--sans); font-size: 0.78rem; font-weight: 600; cursor: pointer; border: none; }
+
+    .summary-list { display: flex; flex-direction: column; gap: 10px; }
+    .s-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .s-body { flex: 1; min-width: 0; }
+    .s-q { font-size: 0.72rem; font-weight: 700; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+    .s-qtitle { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .s-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .s-tag { background: #FFFFFF; border: 1px solid var(--navy-border); border-radius: 6px; padding: 3px 9px; font-size: 0.78rem; font-weight: 500; color: var(--navy); }
+    .s-note { font-size: 0.82rem; color: var(--muted); margin-top: 5px; white-space: pre-wrap; line-height: 1.45; }
+    .s-edit { background: transparent; border: none; color: var(--bronze); font-family: var(--sans); font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 6px 8px; min-height: 36px; white-space: nowrap; }
+    .s-edit:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div id="offlineBanner" class="offline-banner">
+  Working offline. Your answers are saved on this device and will sync automatically when internet returns.
+</div>
+
+<div id="testBar" class="test-bar" aria-label="Test Mode Navigation">
+  <div class="test-bar-inner">
+    <div class="test-bar-top">
+      <span class="test-bar-title">🧪 TEST MODE — Accounts Verification Preview (Zero data sent to Google Sheets)</span>
+      <div class="test-bar-actions">
+        <button type="button" class="test-pill-btn" id="btnTestSample">✨ Fill Sample</button>
+        <button type="button" class="test-pill-btn" id="btnTestReset">↺ Reset Test</button>
+      </div>
+    </div>
+    <div class="test-jumps" id="testJumps"></div>
+  </div>
+</div>
+
+<div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+
+<header class="site-header">
+  <div class="h-top">
+    <a href="#" class="logo-wrap" onclick="return false;" aria-label="NorthStar Data Advisory">
+      <img src="northstar-logo.png" alt="NorthStar Data Advisory" class="brand-logo-img"
+           onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+      <div class="logo-fallback" id="logoFallback">
+        <div class="brand">NORTH STAR</div>
+        <div class="sub">DATA ADVISORY</div>
+      </div>
+    </a>
+    <div class="h-meta">
+      <span class="client-pill">Accounts Verification · GCC</span>
+      <div class="save-ind" id="saveInd">
+        <div class="save-dot"></div>
+        <span id="saveTxt">Saved on this device</span>
+      </div>
+    </div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label" id="progLabel">Accounts &amp; Zoho Verification (Oman + Saudi)</div>
+    <div class="session-tag" id="sessionTag"></div>
+  </div>
+</header>
+
+<main>
+  <div class="recovery-banner" id="recoveryBanner">
+    ✓ Your previous answers were restored automatically.
+  </div>
+
+  <!-- INTRO SCREEN (Step 0) -->
+  <div class="screen" id="screen-0">
+    <div class="card">
+      <div class="scope-pill">🧾 Follow-Up for Accounts Team</div>
+      <h1 class="intro-title">Accounts Verification — Oman &amp; Saudi Zoho Clarifications</h1>
+      <p class="intro-desc">
+        Thank you for filling out the first form! While verifying your live <strong>Oman Zoho Books</strong> and <strong>Saudi Zoho Books</strong> ledgers, we listed <strong>9 specific accounting items (Items A1–A9 in your private PDF report)</strong> that need your quick confirmation so our developer can finalize the dashboard formulas accurately.
+      </p>
+      <div class="intro-meta">
+        <span>📋 <strong>9 clear accounts questions</strong></span>
+        <span>⏱ <strong>4–5 minutes</strong></span>
+        <span>💾 <strong>Auto-saved &amp; verified per step</strong></span>
+        <span>🗣 <strong>English or മലയാളം</strong></span>
+      </div>
+      <label class="field-label" for="nameIn">Your Name / Entity Covered (optional)</label>
+      <input class="name-input" id="nameIn" type="text" value="" placeholder="e.g. Senior Accountant / Auditor (Oman &amp; Saudi)" autocomplete="name">
+    </div>
+  </div>
+
+  <!-- QUESTION SCREENS (1..9) -->
+
+  <!-- COMPLETION SCREEN -->
+  <div class="screen" id="screen-done">
+    <div class="card">
+      <div id="verifyBox" class="verify-box checking">
+        <span id="verifyText">🔄 Saving &amp; confirming your answers with NorthStar Google Sheet…</span>
+        <button type="button" class="btn-retry" id="btnRetryVerify" style="display:none">Retry Sync</button>
+      </div>
+      <h1 class="intro-title">Thank You — Accounts Verification Saved</h1>
+      <p class="intro-desc">
+        Everything is verified and saved safely so our developer can lock the dashboard logic accurately. You can edit any point below or forward a quick WhatsApp copy.
+      </p>
+      <div class="done-actions">
+        <button type="button" class="btn-wa" id="btnWA">📲 Share Summary on WhatsApp</button>
+        <button type="button" class="btn btn-secondary" id="btnEditAll">✏️ Edit Answers</button>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="nav" id="navBar">
+  <div class="nav-inner">
+    <div class="btn-group">
+      <button type="button" class="btn btn-secondary" id="btnBack" style="display:none">← Back</button>
+      <button type="button" class="btn btn-skip" id="btnSkip" style="display:none">Skip</button>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnNext">
+      <span id="btnNextTxt">Let's Start →</span>
+      <span class="kbd-hint">↵ Enter</span>
+    </button>
+  </div>
+</footer>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const IS_TEST_MODE = ["1", "true", "yes"].includes((urlParams.get("test") || "").toLowerCase()) ||
+  (urlParams.get("mode") || "").toLowerCase() === "test";
+
+const CFG = {
+  WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbwrdvKFTwbABnER3RjL66tmX7WtzO8F9dcx5iTPRPcgKj7DGtlWIU2g_U-2N13F_CebjA/exec",
+  SHARED_TOKEN: "ns_vtech_arabia_secret_2026",
+  STORAGE_PREFIX: IS_TEST_MODE ? "northstar_acct_test_" : "northstar_acct_",
+  ACTIVE_ID_KEY: IS_TEST_MODE ? "northstar_acct_test_active_id" : "northstar_acct_active_id",
+  TOTAL_QUESTIONS: 9
+};
+
+/* ============================================================================
+   9 SIMPLE INDIAN-ENGLISH ACCOUNTS VERIFICATION QUESTIONS
+   ============================================================================ */
+const QUESTIONS = [
+  {
+    "id": 1,
+    "title": "Item A1: Confirming 100% of Sales Billing Happens Inside Zoho (Zero Outside Billing)",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A1"
+      },
+      {
+        "t": "External Retail Sheets vs Zoho"
+      }
+    ],
+    "ctx": "<p>On the previous sheet confirmation, Accounts noted that outside the main hypermarket portal &amp; independent shop visits, all sales billing runs strictly through Zoho — and requested an Accounts confirmation.</p><p><strong>Why this matters:</strong> If every sale is already invoiced in Zoho, then any store-level Excel/Google Sheet sent by hypermarkets shows <strong>shop counter sell-out only</strong> — so our dashboard will show it for stock movement and <strong>NOT add it again on top of Zoho revenue</strong>.</p>",
+    "head": "Please confirm how external retail sheets match Zoho Books (pick all that apply):",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "all_billing_in_zoho",
+        "ic": "✅",
+        "title": "100% confirmed — every sale is billed inside Zoho (Oman & Saudi)",
+        "sub": "Zero cash, WhatsApp, or direct sales happen outside Zoho Books",
+        "badge": "Most Important",
+        "badgeGold": true
+      },
+      {
+        "id": "main_retailer_sellout_only",
+        "ic": "🏬",
+        "title": "Only the main hypermarket sends weekly sell-out & closing stock sheets",
+        "sub": "No other retail chain or customer sends external sell-out sheets"
+      },
+      {
+        "id": "other_retail_sellout",
+        "ic": "📋",
+        "title": "Other hypermarkets also send sell-out sheets (listed below)",
+        "sub": "Goods are already billed in Zoho; those Sheets track store sell-out & closing stock only"
+      },
+      {
+        "id": "some_off_zoho",
+        "ic": "⚠️",
+        "title": "Actually some small direct/consignment sales are NOT in Zoho",
+        "sub": "Write which channel below so the dashboard adds only unbilled sales"
+      },
+      {
+        "id": "discuss",
+        "ic": "💬",
+        "title": "Need to verify with Saudi / Oman team and update",
+        "sub": "Will double-check and confirm shortly",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "Please list any other supermarket/portal sheets besides the main hypermarket (with exact column names if any)..."
+  },
+  {
+    "id": 2,
+    "title": "Item A2: Sourcing Partner Percentage Fees — Already Inside Zoho Bill Prices or Extra?",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A2"
+      },
+      {
+        "t": "Live Zoho Bills Show Adjustments = 0",
+        "alert": true
+      }
+    ],
+    "ctx": "<p>Management explained that your key sourcing partner adds a percentage markup on <strong>Dubai sourcing</strong> and a higher percentage on <strong>China sourcing</strong> (exact percentages &amp; sample bill numbers are listed under <strong>Item A2</strong> in our private PDF report).</p><p><strong>What we found in Zoho:</strong> On both Oman &amp; Saudi Zoho bills, <strong>no separate fee or adjustment line is booked</strong> — Zoho item cost simply equals the billed unit rate. Please pull 1 Dubai bill and 1 China bill (Item A2) and check the original supplier invoice: is that fee already included in the Zoho item price?</p>",
+    "head": "How should our dashboard calculate those sourcing fees? (Choose 1):",
+    "multi": false,
+    "tiles": [
+      {
+        "id": "already_in_zoho_rate",
+        "ic": "✅",
+        "title": "Yes — already built inside Zoho bill unit prices",
+        "sub": "Zoho item prices already include the sourcing fee — do NOT add extra % on the dashboard",
+        "badge": "No Extra % Needed",
+        "badgeGold": true
+      },
+      {
+        "id": "separate_outside_zoho",
+        "ic": "➕",
+        "title": "NO — Zoho prices are base supplier cost; add those fees separately",
+        "sub": "Dashboard must add the Dubai & China % separately to calculate landed cost & payable"
+      },
+      {
+        "id": "different_ksa_oman",
+        "ic": "🔀",
+        "title": "Different between Saudi & Oman (or Dubai vs China)",
+        "sub": "Explain the exact rule for Dubai vs China bills in the box below"
+      },
+      {
+        "id": "need_invoice_check",
+        "ic": "📄",
+        "title": "Need 1 day to check original supplier invoices",
+        "sub": "Will compare against 1 Dubai & 1 China invoice and reply",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "After checking the sample bills in PDF Item A2, please note:\n• Dubai sourcing fee: included in Zoho or extra?\n• China sourcing fee: included in Zoho or extra?"
+  },
+  {
+    "id": 3,
+    "title": "Item A3: Oman Main-Brand Imports — Why No New Bills Since July & Arrival-Date Log",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A3"
+      },
+      {
+        "t": "Stock On Hand vs Recent Zoho Bills",
+        "alert": true
+      }
+    ],
+    "ctx": "<p>You previously confirmed Accounts will record <code>Bill No. + Warehouse Arrival Date</code> in Google Sheets so the China supplier credit timer starts accurately when goods actually reach the warehouse.</p><p><strong>Question from Oman Zoho (Item A3 in PDF):</strong> Oman Zoho shows only two paid bills for this China brand up to early July (both entered with shorter Zoho credit days than agreed), and <strong>no new Oman bills from August to November</strong> despite heavy stock on hand today. Where did recent Oman stock come from?</p>",
+    "head": "Confirm Oman stock source & arrival-date sheet tracking (pick all that apply):",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "brand_transfer_saudi_dubai",
+        "ic": "🚚",
+        "title": "Aug–Nov Oman stock came via Saudi / Dubai inter-company transfer",
+        "sub": "Explain below how inter-company balance / payable is tracked"
+      },
+      {
+        "id": "import_bills_pending",
+        "ic": "⏳",
+        "title": "Shipments arrived in Oman, supplier bills are pending Zoho entry",
+        "sub": "Bills are yet to be posted inside Oman Zoho"
+      },
+      {
+        "id": "old_july_stock_only",
+        "ic": "📦",
+        "title": "Current Oman stock is balance remaining from May–July shipments",
+        "sub": "No missing Aug–Nov purchase bills"
+      },
+      {
+        "id": "sheet_log_ready",
+        "ic": "📋",
+        "title": "Confirmed: Accounts will log Bill No. & Arrival Date in Sheet for future imports",
+        "sub": "Updated for every new China container/shipment",
+        "badge": "Sheet Agreed"
+      },
+      {
+        "id": "discuss",
+        "ic": "💬",
+        "title": "Need to check Oman purchase folder and confirm",
+        "sub": "Will verify Jul–Nov import files and update",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "Also confirm why the two earlier Oman bills in Item A3 were saved with a shorter due term in Zoho..."
+  },
+  {
+    "id": 4,
+    "title": "Item A4: Supplier Credit Terms (Saudi & Oman) & Customer Custom Credit Days Sheet",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A4"
+      },
+      {
+        "t": "Month-End Hypermarket & Per-Shop Terms"
+      }
+    ],
+    "ctx": "<p>Management confirmed in today's voice notes: <strong>(1) Main Hypermarket</strong> credit strictly counts from <strong>Month-End</strong> (with different days for IT/main-brand vs non-IT lines per Item A4), and <strong>(2) Non-hypermarket customers</strong> have shop-wise credit days maintained in a Master Sheet.</p><p><strong>Vendor check needed (PDF Item A4):</strong> Please confirm whether Oman UAE sourcing bills strictly start their credit clock from Zoho Bill Date, and whether Saudi local/import vendors listed in <strong>Item A4</strong> can follow Zoho Bill Due Date directly.</p>",
+    "head": "Confirm supplier & customer credit rules (pick all that apply):",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "oman_uae_billdate",
+        "ic": "🇦🇪",
+        "title": "Oman UAE sourcing bills strictly count credit days from Zoho Bill Date",
+        "sub": "Matches the open Oman UAE bills listed in PDF Item A4",
+        "badge": "Confirmed"
+      },
+      {
+        "id": "saudi_vendors_zoho_due",
+        "ic": "📄",
+        "title": "For the 3 Saudi vendors in Item A4, trust the Due Date on each Zoho bill",
+        "sub": "Follow Zoho bill.due_date directly (only China imports use Sheet Arrival Date)"
+      },
+      {
+        "id": "will_fill_custom_terms",
+        "ic": "📑",
+        "title": "Accounts will fill exact supplier & per-customer days in the Master Sheet",
+        "sub": "Share exact credit days for listed Oman/Saudi wholesale customers & cash vendors"
+      },
+      {
+        "id": "discuss",
+        "ic": "💬",
+        "title": "Need to check supplier agreements first",
+        "sub": "Will review vendor contracts & update",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "Note any exact credit days you already know from Item A4 (customer list & Saudi vendor rules)..."
+  },
+  {
+    "id": 5,
+    "title": "Item A5: Oman Retail Tax Check — 4 Physical Accessory Items at 0% VAT in Zoho",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A5"
+      },
+      {
+        "t": "4 Screen Protectors Showing 0% VAT",
+        "alert": true
+      }
+    ],
+    "ctx": "<p>When checking Oman November Retail VAT totals, Distribution matched standard VAT cleanly while Retail Outlet landed slightly below standard VAT because of a few zero-tax SKUs.</p><p><strong>Exact check needed (PDF Item A5):</strong> Telecom recharge top-ups are at 0%, which may be expected — however <strong>4 physical screen-protector SKUs</strong> (named in PDF Item A5) also sit at <code>0% VAT</code> with a blank tax exemption reason.</p>",
+    "head": "How should Accounts & the dashboard handle those 4 physical items? (Choose 1):",
+    "multi": false,
+    "tiles": [
+      {
+        "id": "fix_vat_to_5pct",
+        "ic": "🔧",
+        "title": "Mistake in Zoho — Accounts will update those 4 items to standard VAT",
+        "sub": "Fix item VAT in Oman Zoho; keep Data Health flag active until updated",
+        "badge": "Recommended",
+        "badgeGold": true
+      },
+      {
+        "id": "keep_zero_rated",
+        "ic": "🏷️",
+        "title": "Intentional 0% tax / exempt — keep them at 0%",
+        "sub": "Please type the reason below so Data Health stops flagging them"
+      },
+      {
+        "id": "discuss",
+        "ic": "💬",
+        "title": "Need to verify those 4 SKUs in Oman Zoho first",
+        "sub": "Check tax settings & recent invoices before changing",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "Also confirm whether telecom top-up / recharge items should stay 0% tax..."
+  },
+  {
+    "id": 6,
+    "title": "Item A6: Oman Purchases Posted to COGS Instead of Inventory Asset (+ Zero-Cost Promo)",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A6"
+      },
+      {
+        "t": "COGS-Coded Purchases + Zero-Cost Stock",
+        "alert": true
+      }
+    ],
+    "ctx": "<p>Nearly all Oman stock purchases post to <code>Inventory Asset</code> (so cost enters P&amp;L only as goods sell). However, the specific SKUs listed under <strong>Item A6</strong> (on two UAE sourcing bills plus one luggage purchase bill) posted directly to <strong><code>Cost of Goods Sold</code></strong>, and one promo speaker sits in stock at zero purchase cost.</p>",
+    "head": "Confirm how Accounts & the dashboard should handle these (pick all that apply):",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "reclassify_to_inv_asset",
+        "ic": "🔧",
+        "title": "Mistake — Accounts will reclassify those purchase lines to Inventory Asset",
+        "sub": "Corrects stock valuation & prevents false COGS spikes in the purchase month",
+        "badge": "Best Accounting",
+        "badgeGold": true
+      },
+      {
+        "id": "keep_cogs_as_is",
+        "ic": "📄",
+        "title": "Intentional / bought-to-order — keep under COGS as booked",
+        "sub": "Dashboard should mirror Zoho account posting without warning"
+      },
+      {
+        "id": "exclude_foc_recharges",
+        "ic": "🎁",
+        "title": "Exclude zero-cost promo gifts & recharges from missing-cost alerts",
+        "sub": "Free promo units genuinely have 0 cost, so suppress margin warnings on them"
+      },
+      {
+        "id": "discuss",
+        "ic": "💬",
+        "title": "Need to inspect the bills listed in Item A6 inside Zoho",
+        "sub": "Check why those bills used the COGS account",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "Any note on those specific Item A6 SKUs, luggage bill, or zero-cost promo stock..."
+  },
+  {
+    "id": 7,
+    "title": "Item A7: Oman Expense Branch Coding — All Nov Expenses Currently Under Retail Outlet",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A7"
+      },
+      {
+        "t": "Zero Expenses Tagged to Distribution in Nov",
+        "alert": true
+      }
+    ],
+    "ctx": "<p>In Oman Zoho, almost all 2026 operating expenses — and <strong>100% of November expenses</strong> including petrol, courier charges, and telecom recharges — are tagged under <strong><code>Retail Outlet</code></strong> (with <strong>0</strong> under <code>Head Office / Distribution</code> in Nov).</p><p><strong>Why this matters:</strong> Because Retail is the default branch, Distribution overheads land inside Retail — making Retail P&amp;L look heavy and Distribution look unrealistically expense-free.</p>",
+    "head": "How should the dashboard present Oman Operating Expenses? (Choose 1):",
+    "multi": false,
+    "tiles": [
+      {
+        "id": "consolidate_oman_exp",
+        "ic": "📊",
+        "title": "Show Oman expenses at Country Total level (shared across both branches)",
+        "sub": "Compare Sales & Gross Margin by branch, and display Operating Expenses together below",
+        "badge": "Safest View",
+        "badgeGold": true
+      },
+      {
+        "id": "accounts_will_retag",
+        "ic": "🔧",
+        "title": "Accounts will re-tag Head Office / Distribution expenses in Zoho going forward",
+        "sub": "Split branch net profit strictly by Zoho branch tag once cleaned"
+      },
+      {
+        "id": "truly_all_retail",
+        "ic": "🏪",
+        "title": "100% of Nov expenses really belonged only to Retail Outlet",
+        "sub": "Keep strict branch separation exactly as booked"
+      },
+      {
+        "id": "discuss",
+        "ic": "💬",
+        "title": "Need to check Oman expense vouchers first",
+        "sub": "Verify rent, petrol & bank charges branch tags",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "Note if rent, petrol & shipping charges are shared Oman expenses across Retail & Distribution..."
+  },
+  {
+    "id": 8,
+    "title": "Item A8: Oman Receivables — Marketplace Commission Credits, Unapplied CNs & Contra Offset",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A8"
+      },
+      {
+        "t": "Open Credits & Commission Deductions",
+        "alert": true
+      }
+    ],
+    "ctx": "<p>Three quick Oman Receivables confirmations (exact values &amp; party names are in <strong>Item A8</strong> of the PDF report):</p><p><strong>1) Online Marketplace Customer:</strong> Dozens of open invoices show as <code>Partially Paid</code> solely because an upfront commission Credit Note is deducted while actual bank cash collected is still zero.<br><strong>2) Open Unapplied Credit Notes:</strong> Multiple customer Credit Notes sit unadjusted against open invoices.<br><strong>3) Dual Customer/Vendor Party:</strong> One trading party has both an AR receivable balance and an AP payable balance.</p>",
+    "head": "Confirm how the dashboard should calculate Oman Receivables (pick all that apply):",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "net_ar_minus_cns",
+        "ic": "🧮",
+        "title": "Subtract open unapplied Credit Notes from Gross AR to show true Net Collectible",
+        "sub": "Matches Saudi logic so management sees real collectible cash",
+        "badge": "Recommended",
+        "badgeGold": true
+      },
+      {
+        "id": "marketplace_commission_ok",
+        "ic": "🛒",
+        "title": "Marketplace commission CNs are normal — track cash collected separately from CN deductions",
+        "sub": "Do NOT treat commission deductions as cash received until settlement arrives"
+      },
+      {
+        "id": "dual_party_contra",
+        "ic": "🔄",
+        "title": "Highlight the dual AR vs AP party as a contra/netting opportunity in Cash Flow",
+        "sub": "Show net payable position clearly alongside gross ledgers"
+      },
+      {
+        "id": "discuss",
+        "ic": "💬",
+        "title": "Need to reconcile open Credit Notes & marketplace statements first",
+        "sub": "Review open credits before netting",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "Let us know if Accounts plans to knock off those open Credit Notes against pending invoices..."
+  },
+  {
+    "id": 9,
+    "title": "Item A9: Saudi Final Confirmation — 5 Large Cash Bills & Google Sheet Team Names",
+    "stats": [
+      {
+        "t": "Ref: PDF Item A9"
+      },
+      {
+        "t": "Closes Saudi Audit + Sheet Access"
+      }
+    ],
+    "ctx": "<p>Two final checks to close Saudi Arabia 100% and set up Google Sheet permissions:</p><p><strong>1) Sister-Entity Cash Bills (Item A9 in PDF):</strong> Please confirm the 5 large Cash Customer bills carrying the sister-entity voucher prefix (exact numbers &amp; total in PDF Item A9) belong 100% to the <strong>sister service business</strong> and stay excluded from trading Payables.<br><strong>2) Sheet Team Names:</strong> In our earlier form, Accounts opted to manage settings while staff handle daily uploads — please type the staff names for Saudi &amp; Oman below.</p>",
+    "head": "Confirm the Saudi exclusion & list Sheet contacts below:",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "sis_bills_100_excluded",
+        "ic": "🚗",
+        "title": "Confirmed: All 5 big Cash bills in Item A9 belong 100% to sister business (keep excluded)",
+        "sub": "Trading Payables on the dashboard should ignore them completely",
+        "badge": "Closes Prior Item",
+        "badgeGold": true
+      },
+      {
+        "id": "sis_some_are_trading",
+        "ic": "⚠️",
+        "title": "Wait — some of those 5 bills belong to Trading",
+        "sub": "Write which bill references below must stay included"
+      },
+      {
+        "id": "names_entered_below",
+        "ic": "👤",
+        "title": "Typed Google Sheet owner & daily uploader names in the box below",
+        "sub": "Share names/roles so NorthStar can issue Master Sheet access"
+      },
+      {
+        "id": "discuss",
+        "ic": "💬",
+        "title": "Still confirming those 5 cash bills in Saudi Zoho",
+        "sub": "Will double-check with Saudi accounts and update",
+        "isDiscuss": true
+      }
+    ],
+    "ph": "Please type:\n1) Item A9 5 bills confirm (All excluded / exceptions): \n2) Settings & Credit Terms Owner (Name): \n3) Store / Portal Uploader (Name): \n4) Daily Visit Checker (Name): "
+  }
+];
+
+/* ============================================================================
+   SYNC, FAIL-LOUD VERIFY & RESUME ENGINE
+   ============================================================================ */
+class AcctEngine {
+  constructor() {
+    this.sessionId       = this._initSessionId();
+    this.storageKey      = CFG.STORAGE_PREFIX + this.sessionId;
+    this.state           = this._loadLocal();
+    this._debounce       = null;
+    this._syncInFlight   = false;
+    this._queuedSync     = false;
+    this._inFlightPromise = null;
+  }
+
+  _initSessionId() {
+    if (IS_TEST_MODE) return "test_acct_preview";
+    const params = new URLSearchParams(window.location.search);
+    let id = (params.get("id") || "").trim();
+    if (!id) {
+      try {
+        const savedActive = localStorage.getItem(CFG.ACTIVE_ID_KEY);
+        if (savedActive) id = savedActive;
+      } catch (e) {}
+    }
+    if (!id) {
+      id = "acct_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    }
+    try { localStorage.setItem(CFG.ACTIVE_ID_KEY, id); } catch (e) {}
+    if (params.get("id") !== id) {
+      params.set("id", id);
+      window.history.replaceState({ step: 0 }, "", window.location.pathname + "?" + params.toString());
+    }
+    return id;
+  }
+
+  _loadLocal() {
+    try {
+      const raw = localStorage.getItem(this.storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (e) {}
+    return {
+      sessionId: this.sessionId,
+      name: "",
+      currentStep: 0,
+      isCompleted: false,
+      answers: {},
+      pendingSync: false,
+      startedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  getAnswer(qId) {
+    const a = (this.state.answers && this.state.answers[qId]) || {};
+    return {
+      selected:    Array.isArray(a.selected) ? a.selected.slice() : [],
+      selectedIds: Array.isArray(a.selectedIds) ? a.selectedIds.slice() : [],
+      note:        typeof a.note === "string" ? a.note : ""
+    };
+  }
+
+  setAnswer(qId, selected, selectedIds, note, immediateFlush = false) {
+    if (!this.state.answers) this.state.answers = {};
+    this.state.answers[qId] = { selected, selectedIds, note };
+    this._saveLocal(true);
+    if (immediateFlush) this.flushSync(false);
+    else this._scheduleSync();
+  }
+
+  _saveLocal(markPending = false) {
+    this.state.sessionId = this.sessionId;
+    this.state.updatedAt = new Date().toISOString();
+    if (markPending) this.state.pendingSync = true;
+    try {
+      localStorage.setItem(this.storageKey, JSON.stringify(this.state));
+      localStorage.setItem(CFG.ACTIVE_ID_KEY, this.sessionId);
+    } catch (e) {}
+    if (IS_TEST_MODE) {
+      this.setSaveUI("Test Mode (Local Only)", "pending");
+    } else if (!navigator.onLine) {
+      this.setSaveUI("Saved on device (offline)", "pending");
+    } else if (this.state.pendingSync) {
+      this.setSaveUI("Saved on device", "");
+    }
+  }
+
+  setSaveUI(text, cls) {
+    const ind = document.getElementById("saveInd");
+    const txt = document.getElementById("saveTxt");
+    if (ind) ind.className = "save-ind" + (cls ? " " + cls : "");
+    if (txt) txt.textContent = text;
+  }
+
+  _scheduleSync() {
+    clearTimeout(this._debounce);
+    this._debounce = setTimeout(() => this.flushSync(false), 700);
+  }
+
+  buildPayload() {
+    const formattedAnswers = {
+      _intro: {
+        name: (this.state.name || "").trim() || "Accounts Team",
+        startedAt: this.state.startedAt
+      },
+      _questionnaireType: "Q5_Rajesh_Accountant_Verification",
+      _finalNote: "[ACCOUNTS VERIFICATION — GCC ACCOUNTS]"
+    };
+
+    for (let i = 1; i <= CFG.TOTAL_QUESTIONS; i++) {
+      const a = this.getAnswer(i);
+      formattedAnswers[i] = {
+        selected:    a.selected,
+        selectedIds: a.selectedIds,
+        note:        a.note
+      };
+    }
+
+    return JSON.stringify({
+      token:       CFG.SHARED_TOKEN,
+      sessionId:   this.sessionId,
+      currentStep: this.state.currentStep || 0,
+      isCompleted: !!this.state.isCompleted,
+      answers:     formattedAnswers,
+      userAgent:   navigator.userAgent,
+      timestamp:   new Date().toISOString()
+    });
+  }
+
+  flushSync(isLifecycleUnload = false) {
+    clearTimeout(this._debounce);
+    if (IS_TEST_MODE) {
+      this.state.pendingSync = false;
+      this.setSaveUI("Test Mode (No Sheet Sync)", "pending");
+      return Promise.resolve(true);
+    }
+    const bodyStr = this.buildPayload();
+
+    if (isLifecycleUnload) {
+      if (navigator.sendBeacon) {
+        try { navigator.sendBeacon(CFG.WEBHOOK_URL, new Blob([bodyStr], { type: "text/plain;charset=UTF-8" })); } catch (e) {}
+      }
+      try {
+        fetch(CFG.WEBHOOK_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: bodyStr });
+      } catch (e) {}
+      return Promise.resolve(false);
+    }
+
+    if (!navigator.onLine) {
+      this._saveLocal(true);
+      return Promise.resolve(false);
+    }
+
+    if (this._syncInFlight) {
+      this._queuedSync = true;
+      return this._inFlightPromise || Promise.resolve(false);
+    }
+
+    this._syncInFlight = true;
+    this._queuedSync = false;
+    this.setSaveUI("Syncing...", "syncing");
+
+    this._inFlightPromise = fetch(CFG.WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: bodyStr
+    })
+    .then(() => {
+      this._syncInFlight = false;
+      if (this._queuedSync) return this.flushSync(false);
+      this.state.pendingSync = false;
+      this._saveLocal(false);
+      this.setSaveUI("Synced", "synced");
+      return true;
+    })
+    .catch(() => {
+      this._syncInFlight = false;
+      this._saveLocal(true);
+      this.setSaveUI("Sync failed — retry pending", "pending");
+      return false;
+    });
+
+    return this._inFlightPromise;
+  }
+
+  async verifySavedOnServer() {
+    if (IS_TEST_MODE) return { ok: true, testMode: true };
+    const url = `${CFG.WEBHOOK_URL}?action=get&id=${encodeURIComponent(this.sessionId)}&token=${encodeURIComponent(CFG.SHARED_TOKEN)}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const res = await fetch(url, { method: "GET", cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) return { ok: false, reason: "HTTP " + res.status };
+      const data = await res.json();
+      if (!data || !data.found) return { ok: false, reason: "Row not visible yet" };
+      if (this.state.isCompleted && !data.isCompleted) return { ok: false, reason: "Completion still updating" };
+      return { ok: true, data };
+    } catch (err) {
+      clearTimeout(timer);
+      return { ok: false, reason: err.name === "AbortError" ? "Timeout" : (err.message || "Fetch verification failed") };
+    }
+  }
+
+  async resumeFromServer() {
+    if (IS_TEST_MODE || !navigator.onLine) return false;
+    try {
+      const url = `${CFG.WEBHOOK_URL}?action=get&id=${encodeURIComponent(this.sessionId)}&token=${encodeURIComponent(CFG.SHARED_TOKEN)}`;
+      const res = await fetch(url, { method: "GET", cache: "no-store" });
+      if (!res.ok) {
+        this.setSaveUI("Server check failed (HTTP " + res.status + ")", "pending");
+        return false;
+      }
+      const d = await res.json();
+      if (!d || !d.found || !d.answers) return false;
+
+      let restoredAny = false;
+      if (d.answers._intro && d.answers._intro.name) {
+        this.state.name = d.answers._intro.name;
+        restoredAny = true;
+      }
+
+      if (!this.state.answers) this.state.answers = {};
+      for (let i = 1; i <= CFG.TOTAL_QUESTIONS; i++) {
+        const srv = d.answers[String(i)];
+        if (!srv) continue;
+        const loc = this.state.answers[i];
+        const hasLocal = loc && ((loc.selected && loc.selected.length > 0) || (loc.note && loc.note.trim() !== ""));
+        if (!hasLocal) {
+          const sel = Array.isArray(srv.selected) ? srv.selected : [];
+          let selIds = Array.isArray(srv.selectedIds) ? srv.selectedIds : [];
+          if (selIds.length === 0 && sel.length > 0) {
+            const q = QUESTIONS.find(x => x.id === i);
+            if (q) selIds = q.tiles.filter(t => sel.includes(t.id) || sel.includes(t.title)).map(t => t.id);
+          }
+          if (sel.length > 0 || (srv.note && srv.note.trim() !== "")) {
+            this.state.answers[i] = { selected: sel, selectedIds: selIds, note: srv.note || "" };
+            restoredAny = true;
+          }
+        }
+      }
+
+      if (d.isCompleted && !this.state.isCompleted && !this.state.pendingSync) {
+        this.state.isCompleted = true;
+        this.state.currentStep = CFG.TOTAL_QUESTIONS + 1;
+        restoredAny = true;
+      } else if ((d.currentStep || 0) > (this.state.currentStep || 0) && !this.state.pendingSync) {
+        this.state.currentStep = d.currentStep;
+        restoredAny = true;
+      }
+
+      if (restoredAny) this._saveLocal(false);
+      this.setSaveUI("Synced", "synced");
+      return restoredAny;
+    } catch (e) {
+      this.setSaveUI("Server fetch failed — retry pending", "pending");
+      return false;
+    }
+  }
+}
+
+let engine;
+let currentStep = 0;
+
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[m]));
+}
+
+function buildQuestionScreens() {
+  const main = document.querySelector("main");
+  const doneEl = document.getElementById("screen-done");
+
+  QUESTIONS.forEach(q => {
+    const sec = document.createElement("div");
+    sec.className = "screen";
+    sec.id = "screen-" + q.id;
+
+    const statsHtml = (q.stats || []).map(s => `<span class="q-stat${s.alert ? " alert" : ""}">${esc(s.t)}</span>`).join("");
+    const checkSvg = q.multi
+      ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+      : `<svg width="10" height="10" viewBox="0 0 10 10" fill="#FFFFFF"><circle cx="5" cy="5" r="4"></circle></svg>`;
+
+    const tilesHtml = q.tiles.map(t => `
+      <div class="tile ${q.multi ? "" : "is-single"} ${t.isDiscuss ? "discuss-tile" : ""}"
+           id="tile_${q.id}_${t.id}" data-qid="${q.id}" data-tid="${t.id}"
+           role="${q.multi ? "checkbox" : "radio"}" aria-checked="false" tabindex="0"
+           onclick="handleTileTap(${q.id}, '${t.id}')"
+           onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();handleTileTap(${q.id}, '${t.id}');}">
+        <span class="t-icon">${t.ic}</span>
+        <div class="t-body">
+          <div class="t-title">${esc(t.title)}</div>
+          <div class="t-sub">${esc(t.sub)}</div>
+          ${t.badge ? `<span class="t-badge${t.badgeGold ? " gold" : ""}">${esc(t.badge)}</span>` : ""}
+        </div>
+        <div class="t-check">${checkSvg}</div>
+      </div>`).join("");
+
+    sec.innerHTML = `
+      <div class="card">
+        <div class="q-head-row">
+          <span class="q-num">Question ${q.id} of ${CFG.TOTAL_QUESTIONS}</span>
+          <span class="q-rule">${q.multi ? "Select all that apply" : "Select 1 option"}</span>
+        </div>
+        <h2 class="q-title">${esc(q.title)}</h2>
+        ${statsHtml ? `<div class="q-stats">${statsHtml}</div>` : ""}
+        <div class="q-ctx">${q.ctx}</div>
+        <div class="tiles-head">${esc(q.head)}</div>
+        <div class="tiles-grid" id="tg-${q.id}">${tilesHtml}</div>
+        <div class="ot-head">
+          <label class="ot-label" for="ot-${q.id}">Exact bill notes / details (optional)</label>
+          <span class="ot-lang">English / മലയാളം</span>
+        </div>
+        <textarea class="ot" id="ot-${q.id}" rows="3" placeholder="${esc(q.ph)}" oninput="handleNoteChange(${q.id}, this)"></textarea>
+      </div>`;
+    main.insertBefore(sec, doneEl);
+  });
+}
+
+function handleTileTap(qId, tileId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  const ans = engine.getAnswer(qId);
+  let ids = ans.selectedIds.slice();
+  if (!q.multi) {
+    ids = ids.includes(tileId) ? [] : [tileId];
+  } else {
+    if (tileId === "discuss") {
+      ids = ids.includes("discuss") ? [] : ["discuss"];
+    } else {
+      ids = ids.filter(id => id !== "discuss");
+      ids = ids.includes(tileId) ? ids.filter(id => id !== tileId) : [...ids, tileId];
+    }
+  }
+  const labels = q.tiles.filter(t => ids.includes(t.id)).map(t => t.title);
+  const ta = document.getElementById("ot-" + qId);
+  engine.setAnswer(qId, labels, ids, ta ? ta.value : ans.note, true);
+  syncTileDOM(qId);
+}
+
+function handleNoteChange(qId, el) {
+  el.style.height = "auto";
+  el.style.height = Math.max(86, el.scrollHeight) + "px";
+  const ans = engine.getAnswer(qId);
+  engine.setAnswer(qId, ans.selected, ans.selectedIds, el.value, false);
+}
+
+function syncTileDOM(qId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  const ans = engine.getAnswer(qId);
+  q.tiles.forEach(t => {
+    const el = document.getElementById(`tile_${qId}_${t.id}`);
+    if (el) {
+      const on = ans.selectedIds.includes(t.id) || ans.selected.includes(t.title);
+      el.classList.toggle("selected", on);
+      el.setAttribute("aria-checked", on ? "true" : "false");
+    }
+  });
+}
+
+function restoreQuestionUI(qId) {
+  syncTileDOM(qId);
+  const ans = engine.getAnswer(qId);
+  const ta = document.getElementById("ot-" + qId);
+  if (ta) {
+    ta.value = ans.note || "";
+    ta.style.height = "auto";
+    ta.style.height = Math.max(86, ta.scrollHeight) + "px";
+  }
+}
+
+function goToStep(stepNum, pushHistory = true) {
+  if (stepNum < 0) stepNum = 0;
+  if (stepNum > CFG.TOTAL_QUESTIONS + 1) stepNum = CFG.TOTAL_QUESTIONS + 1;
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active", "visible"));
+  const targetId = stepNum === 0 ? "screen-0" : stepNum > CFG.TOTAL_QUESTIONS ? "screen-done" : "screen-" + stepNum;
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl) return;
+  targetEl.classList.add("active");
+  requestAnimationFrame(() => targetEl.classList.add("visible"));
+
+  if (stepNum === 0) {
+    const nameIn = document.getElementById("nameIn");
+    if (nameIn && engine.state.name) nameIn.value = engine.state.name;
+  } else if (stepNum <= CFG.TOTAL_QUESTIONS) {
+    restoreQuestionUI(stepNum);
+  }
+
+  const pct = stepNum === 0 ? 0 : Math.min(Math.round((stepNum / CFG.TOTAL_QUESTIONS) * 100), 100);
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("progLabel").textContent =
+    stepNum === 0 ? "Accounts Overview — Oman & Saudi" :
+    stepNum > CFG.TOTAL_QUESTIONS ? "Completed — Review Summary" :
+    `Question ${stepNum} of ${CFG.TOTAL_QUESTIONS}`;
+
+  const btnBack = document.getElementById("btnBack"), btnSkip = document.getElementById("btnSkip"),
+        btnNextTx = document.getElementById("btnNextTxt"), navBar = document.getElementById("navBar");
+  if (stepNum > CFG.TOTAL_QUESTIONS) {
+    navBar.style.display = "none";
+  } else {
+    navBar.style.display = "";
+    btnBack.style.display = stepNum > 0 ? "inline-flex" : "none";
+    btnSkip.style.display = stepNum > 0 ? "inline-flex" : "none";
+    btnNextTx.textContent = stepNum === 0 ? "Let's Start →" : stepNum === CFG.TOTAL_QUESTIONS ? "Submit Answers ✓" : "Next →";
+  }
+
+  currentStep = stepNum;
+  engine.state.currentStep = stepNum;
+  if (stepNum <= CFG.TOTAL_QUESTIONS) engine.state.isCompleted = false;
+  engine._saveLocal(false);
+  if (pushHistory) window.history.pushState({ step: stepNum }, "", window.location.href);
+  if (IS_TEST_MODE) {
+    document.querySelectorAll("#testJumps .test-pill-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.step) === stepNum));
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function handleNext() {
+  if (currentStep === 0) {
+    const nameEl = document.getElementById("nameIn");
+    engine.state.name = (nameEl ? nameEl.value.trim() : "") || "Accounts Team";
+    goToStep(1, true);
+    engine._saveLocal(true);
+    engine.flushSync(false);
+    return;
+  }
+  if (currentStep < CFG.TOTAL_QUESTIONS) {
+    goToStep(currentStep + 1, true);
+    engine._saveLocal(true);
+    engine.flushSync(false);
+    return;
+  }
+  completeAndVerify();
+}
+
+function completeAndVerify() {
+  engine.state.isCompleted = true;
+  engine.state.currentStep = CFG.TOTAL_QUESTIONS + 1;
+  engine._saveLocal(true);
+  renderSummary();
+  goToStep(CFG.TOTAL_QUESTIONS + 1, true);
+  runPostSubmitVerification();
+}
+
+async function runPostSubmitVerification() {
+  const box = document.getElementById("verifyBox"), txt = document.getElementById("verifyText"), retry = document.getElementById("btnRetryVerify");
+  box.className = "verify-box checking";
+  txt.textContent = "🔄 Saving & verifying answers with NorthStar Google Sheet...";
+  retry.style.display = "none";
+  await engine.flushSync(false);
+
+  if (IS_TEST_MODE) {
+    box.className = "verify-box warning";
+    txt.textContent = "🧪 Test Mode: Summary preview looks ready! Nothing was sent to Google Sheets.";
+    return;
+  }
+
+  let check = { ok: false, reason: "Pending" };
+  for (const wait of [1200, 1800, 2200]) {
+    await new Promise(r => setTimeout(r, wait));
+    check = await engine.verifySavedOnServer();
+    if (check.ok) break;
+  }
+
+  if (check.ok) {
+    box.className = "verify-box verified";
+    txt.textContent = `✓ Confirmed saved & verified on NorthStar server (Ref: ${engine.sessionId})`;
+    retry.style.display = "none";
+  } else {
+    box.className = "verify-box warning";
+    txt.textContent = `⚠️ Saved on device, server read-back failed (${check.reason}). Tap Retry Sync or share on WhatsApp.`;
+    retry.style.display = "inline-block";
+  }
+}
+
+function renderSummary() {
+  const list = document.getElementById("summaryList");
+  list.innerHTML = "";
+  QUESTIONS.forEach(q => {
+    const ans = engine.getAnswer(q.id);
+    const item = document.createElement("div");
+    item.className = "s-item";
+    const tagsHtml = ans.selected.length > 0
+      ? `<div class="s-tags">${ans.selected.map(lbl => `<span class="s-tag">${esc(lbl)}</span>`).join("")}</div>`
+      : `<div class="s-tags"><span class="s-tag" style="color:var(--subtle);">Skipped / Not selected</span></div>`;
+    const noteHtml = ans.note && ans.note.trim() ? `<div class="s-note">${esc(ans.note.trim())}</div>` : "";
+    item.innerHTML = `
+      <div class="s-body">
+        <div class="s-q">Question ${q.id} of ${CFG.TOTAL_QUESTIONS}</div>
+        <div class="s-qtitle">${esc(q.title)}</div>
+        ${tagsHtml}${noteHtml}
+      </div>
+      <button type="button" class="s-edit" onclick="jumpEdit(${q.id})">Edit</button>`;
+    list.appendChild(item);
+  });
+}
+
+function jumpEdit(qId) {
+  engine.state.isCompleted = false;
+  engine._saveLocal(false);
+  goToStep(qId, true);
+}
+
+function shareWhatsApp() {
+  const lines = [
+    "*NorthStar Data Advisory — GCC Accounts Verification*",
+    `Session ID: ${engine.sessionId}`,
+    `Responder: ${engine.state.name || "Accounts Team"}`,
+    ""
+  ];
+  QUESTIONS.forEach(q => {
+    const ans = engine.getAnswer(q.id);
+    lines.push(`*Q${q.id}: ${q.title}*`);
+    lines.push(`Pick: ${ans.selected.length ? ans.selected.join("; ") : "(skipped)"}`);
+    if (ans.note && ans.note.trim()) lines.push(`Note: ${ans.note.trim()}`);
+    lines.push("");
+  });
+  window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+
+function initTestModeUI() {
+  if (!IS_TEST_MODE) return;
+  const bar = document.getElementById("testBar"), jumps = document.getElementById("testJumps");
+  bar.classList.add("show");
+  const steps = [{ s: 0, lbl: "Intro" }];
+  for (let i = 1; i <= CFG.TOTAL_QUESTIONS; i++) steps.push({ s: i, lbl: "Q" + i });
+  steps.push({ s: CFG.TOTAL_QUESTIONS + 1, lbl: "Summary" });
+  jumps.innerHTML = steps.map(x => `<button type="button" class="test-pill-btn" data-step="${x.s}">${x.lbl}</button>`).join("");
+  jumps.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = Number(btn.dataset.step);
+      if (target > CFG.TOTAL_QUESTIONS) renderSummary();
+      goToStep(target, false);
+    });
+  });
+  document.getElementById("btnTestSample").addEventListener("click", () => {
+    engine.state.name = "Test Preview (Accounts)";
+    QUESTIONS.forEach(q => {
+      const pick = q.tiles[0];
+      engine.state.answers[q.id] = { selected: [pick.title], selectedIds: [pick.id], note: q.id === 2 ? "Sample verification note" : "" };
+    });
+    engine._saveLocal(false);
+    renderSummary();
+    goToStep(CFG.TOTAL_QUESTIONS + 1, false);
+    runPostSubmitVerification();
+  });
+  document.getElementById("btnTestReset").addEventListener("click", () => {
+    try { localStorage.removeItem(engine.storageKey); localStorage.removeItem(CFG.ACTIVE_ID_KEY); } catch (e) {}
+    engine.state = engine._loadLocal();
+    document.getElementById("nameIn").value = "";
+    goToStep(0, false);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  engine = new AcctEngine();
+  buildQuestionScreens();
+  initTestModeUI();
+  document.getElementById("sessionTag").textContent = "Ref: " + engine.sessionId;
+  document.getElementById("nameIn").addEventListener("input", e => {
+    engine.state.name = e.target.value;
+    engine._saveLocal(true);
+    engine._scheduleSync();
+  });
+
+  const hadLocal = Object.keys(engine.state.answers || {}).length > 0;
+  if (hadLocal && engine.state.pendingSync) await engine.flushSync(false);
+  const resumedRemote = await engine.resumeFromServer();
+  if (hadLocal || resumedRemote) {
+    const banner = document.getElementById("recoveryBanner");
+    banner.classList.add("show");
+    setTimeout(() => banner.classList.remove("show"), 4500);
+  }
+
+  document.getElementById("btnNext").addEventListener("click", handleNext);
+  document.getElementById("btnBack").addEventListener("click", () => { engine.flushSync(false); goToStep(currentStep - 1, true); });
+  document.getElementById("btnSkip").addEventListener("click", () => {
+    if (currentStep >= CFG.TOTAL_QUESTIONS) completeAndVerify();
+    else { engine.flushSync(false); goToStep(currentStep + 1, true); }
+  });
+  document.getElementById("btnWA").addEventListener("click", shareWhatsApp);
+  document.getElementById("btnEditAll").addEventListener("click", () => jumpEdit(1));
+  document.getElementById("btnRetryVerify").addEventListener("click", runPostSubmitVerification);
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (tag !== "TEXTAREA" && !document.activeElement.classList.contains("tile")) {
+      e.preventDefault(); handleNext();
+    } else if (tag === "TEXTAREA" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault(); handleNext();
+    }
+  });
+  window.addEventListener("popstate", e => {
+    if (e.state && e.state.step !== undefined) goToStep(e.state.step, false);
+    else if (currentStep > 0) goToStep(currentStep - 1, false);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && (engine.state.pendingSync || Object.keys(engine.state.answers || {}).length > 0)) engine.flushSync(true);
+  });
+  window.addEventListener("pagehide", () => {
+    if (engine.state.pendingSync || Object.keys(engine.state.answers || {}).length > 0) engine.flushSync(true);
+  });
+  window.addEventListener("offline", () => { document.getElementById("offlineBanner").style.display = "block"; engine.setSaveUI("Saved on device (offline)", "pending"); });
+  window.addEventListener("online", () => { document.getElementById("offlineBanner").style.display = "none"; if (engine.state.pendingSync) engine.flushSync(false); });
+  setInterval(() => { if (navigator.onLine && engine.state.pendingSync) engine.flushSync(false); }, 15000);
+  if (!navigator.onLine) document.getElementById("offlineBanner").style.display = "block";
+
+  window.history.replaceState({ step: engine.state.isCompleted ? CFG.TOTAL_QUESTIONS + 1 : (engine.state.currentStep || 0) }, "", window.location.href);
+  if (engine.state.isCompleted) {
+    renderSummary(); goToStep(CFG.TOTAL_QUESTIONS + 1, false); runPostSubmitVerification();
+  } else {
+    goToStep(engine.state.currentStep || 0, false);
+  }
+});
+</script>
+</body>
+</html>
