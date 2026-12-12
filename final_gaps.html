@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NorthStar Data Advisory — Remaining 8 Confirmations</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%2312294A' stroke='%23C39A5B' stroke-width='3'/><polygon points='32,8 38,32 32,27 26,32' fill='%23C39A5B'/><polygon points='32,56 38,32 32,37 26,32' fill='%23F8F7F2'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:        #12294A;
+      --navy-dark:   #0A192F;
+      --navy-tint:   rgba(18, 41, 74, 0.04);
+      --navy-border: rgba(18, 41, 74, 0.13);
+      --gold:        #C39A5B;
+      --gold-tint:   rgba(195, 154, 91, 0.12);
+      --gold-light:  #E5D2B0;
+      --bronze:      #8A6620;
+      --bg:          #F8F7F2;
+      --card:        #FFFFFF;
+      --text:        #12294A;
+      --muted:       #4F6174;
+      --subtle:      #5C6D80;
+      --border:      #E6E2D8;
+      --success:     #1E7E4E;
+      --success-bg:  rgba(30, 126, 78, 0.09);
+      --warn:        #8A5A00;
+      --warn-bg:     #FFF8E6;
+      --warn-border: #F2D184;
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --sans:  'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Malayalam', sans-serif;
+      --r-sm:   8px;
+      --r-md:   14px;
+      --r-lg:   18px;
+      --r-full: 9999px;
+      --shadow-card: 0 4px 14px rgba(18, 41, 74, 0.045), 0 1px 3px rgba(18, 41, 74, 0.025);
+      --shadow-hover: 0 8px 22px rgba(18, 41, 74, 0.08), 0 2px 6px rgba(18, 41, 74, 0.03);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { min-height: 100%; background-color: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body { display: flex; flex-direction: column; overflow-x: hidden; padding-bottom: 112px; }
+
+    .offline-banner { display: none; background: var(--warn-bg); color: var(--warn); border-bottom: 1px solid var(--warn-border); padding: 8px 16px; text-align: center; font-size: 0.8rem; font-weight: 600; }
+    .test-bar { display: none; background: var(--navy); color: #FFFFFF; border-bottom: 2px solid var(--gold); padding: 10px 16px; font-size: 0.78rem; }
+    .test-bar.show { display: block; }
+    .test-bar-inner { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .test-bar-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .test-bar-title { font-weight: 700; color: var(--gold-light); }
+    .test-bar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .test-pill-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; padding: 4px 9px; font-family: var(--sans); font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .test-pill-btn:hover { background: rgba(195,154,91,0.35); border-color: var(--gold); }
+    .test-pill-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .test-jumps { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .prog-track { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(195,154,91,0.2); z-index: 200; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--bronze)); transition: width 0.35s var(--ease); }
+
+    header.site-header { width: 100%; max-width: 780px; margin: 0 auto; padding: 20px 20px 10px; display: flex; flex-direction: column; gap: 10px; }
+    .h-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand-logo-img { height: 38px; width: auto; max-width: 210px; display: block; object-fit: contain; }
+    .logo-fallback { display: none; flex-direction: column; }
+    .logo-fallback .brand { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+    .logo-fallback .sub { font-size: 9px; font-weight: 700; color: var(--bronze); letter-spacing: 0.14em; text-transform: uppercase; }
+
+    .h-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .client-pill { display: inline-flex; align-items: center; padding: 4px 11px; background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); font-size: 0.74rem; font-weight: 600; color: var(--navy); }
+    .save-ind { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; background: #fff; border: 1px solid var(--border); border-radius: var(--r-full); font-size: 0.74rem; font-weight: 600; color: var(--muted); transition: all 0.25s ease; }
+    .save-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .save-ind.synced { color: var(--success); border-color: rgba(30,126,78,0.25); background: var(--success-bg); }
+    .save-ind.synced .save-dot { background: var(--success); }
+    .save-ind.syncing .save-dot { background: var(--gold); animation: pulse 1s infinite alternate; }
+    .save-ind.pending { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); }
+    .save-ind.pending .save-dot { background: var(--warn); }
+    @keyframes pulse { 0% { opacity: 0.35; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.15); } }
+
+    .prog-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .prog-label { font-size: 0.76rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.08em; text-transform: uppercase; }
+    .session-tag { font-size: 0.7rem; color: var(--subtle); font-weight: 500; }
+
+    main { width: 100%; max-width: 780px; margin: 0 auto; padding: 6px 20px 24px; flex: 1; }
+    .screen { display: none; opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 0.24s var(--ease), transform 0.24s var(--ease); }
+    .screen.active { display: block; }
+    .screen.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .recovery-banner { display: none; align-items: center; gap: 8px; background: var(--success-bg); border: 1px solid rgba(30,126,78,0.25); border-radius: var(--r-md); padding: 10px 14px; margin-bottom: 14px; font-size: 0.82rem; font-weight: 600; color: var(--success); }
+    .recovery-banner.show { display: flex; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px 20px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+    .scope-pill { display: inline-flex; align-items: center; gap: 5px; background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: var(--r-full); padding: 3px 10px; font-size: 0.7rem; font-weight: 700; color: var(--warn); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px; }
+    .intro-title { font-family: var(--serif); font-size: 1.48rem; color: var(--navy); line-height: 1.28; margin-bottom: 10px; }
+    .intro-desc { font-size: 0.94rem; font-weight: 500; color: #243850; margin-bottom: 16px; line-height: 1.66; }
+
+    .confirmed-mini { background: var(--bg); border: 1px solid #E2DDD0; border-left: 4px solid var(--success); border-radius: var(--r-sm); padding: 12px 14px; margin-bottom: 16px; font-size: 0.84rem; color: #18304F; font-weight: 500; line-height: 1.6; }
+    .confirmed-mini strong { color: var(--navy); font-weight: 700; }
+
+    .intro-meta { display: flex; gap: 12px 18px; flex-wrap: wrap; margin-bottom: 18px; padding: 12px 14px; background: var(--bg); border-radius: var(--r-md); border: 1px solid var(--border); }
+    .intro-meta span { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .intro-meta strong { color: var(--navy); }
+
+    .field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+    .name-input { width: 100%; min-height: 46px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--r-md); font-family: var(--sans); font-size: 0.95rem; color: var(--text); background: var(--bg); outline: none; transition: border-color 0.2s, background-color 0.2s; }
+    .name-input:focus { border-color: var(--gold); background: #fff; }
+
+    .q-head-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .q-num { font-size: 0.76rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.08em; text-transform: uppercase; }
+    .q-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .q-part { font-size: 0.7rem; font-weight: 700; color: #fff; background: var(--navy); border-radius: var(--r-full); padding: 3px 10px; }
+    .q-part.rop { background: var(--bronze); }
+    .q-part.hyg { background: #1E7E4E; }
+    .q-rule { font-size: 0.72rem; font-weight: 600; color: var(--navy); background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); padding: 3px 10px; }
+    .q-title { font-family: var(--serif); font-size: 1.26rem; color: var(--navy); line-height: 1.32; margin-bottom: 12px; }
+    @media (min-width: 640px) { .q-title { font-size: 1.42rem; } }
+
+    .q-stats { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-stat { background: var(--navy-tint); border: 1px solid var(--navy-border); border-radius: var(--r-full); padding: 3px 10px; font-size: 0.72rem; font-weight: 600; color: var(--navy); }
+    .q-stat.alert { background: var(--gold-tint); border-color: var(--gold-light); color: var(--bronze); }
+
+    .q-ctx { font-size: 0.94rem; font-weight: 500; color: #18304F; line-height: 1.66; margin-bottom: 18px; padding: 14px 16px; background: var(--bg); border: 1px solid #E2DDD0; border-radius: var(--r-sm); border-left: 4px solid var(--gold); }
+    .q-ctx strong { color: var(--navy); font-weight: 700; }
+    .q-ctx p + p { margin-top: 8px; }
+    .q-ctx code { background: rgba(18,41,74,0.085); padding: 1px 6px; border-radius: 4px; font-size: 0.83rem; font-weight: 600; color: var(--navy); word-break: break-word; }
+
+    .tiles-head { font-size: 0.74rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+    .tiles-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+
+    .tile { position: relative; min-height: 60px; padding: 14px 40px 14px 14px; border: 1.5px solid var(--border); border-radius: var(--r-md); cursor: pointer; background: var(--card); display: flex; align-items: flex-start; gap: 10px; user-select: none; -webkit-user-select: none; transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease; }
+    .tile:hover, .tile:focus-visible { border-color: var(--gold); box-shadow: var(--shadow-hover); transform: translate3d(0, -1px, 0); outline: none; }
+    .tile.selected { border-color: var(--gold); background-color: var(--gold-tint); box-shadow: 0 0 0 1px var(--gold); }
+    .tile.delegate-tile { border-style: dashed; background-color: rgba(248,247,242,0.9); }
+    .tile.delegate-tile.selected { border-style: solid; border-color: var(--navy); background-color: var(--navy-tint); box-shadow: 0 0 0 1px var(--navy); }
+
+    .t-icon { font-size: 1.15rem; line-height: 1.2; flex-shrink: 0; }
+    .t-body { flex: 1; min-width: 0; }
+    .t-title { font-size: 0.9rem; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 4px; }
+    .t-sub { font-size: 0.8rem; font-weight: 500; color: #3D4F63; line-height: 1.48; }
+    .t-badge { display: inline-block; margin-top: 6px; background: var(--navy); color: #fff; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: var(--r-full); letter-spacing: 0.04em; text-transform: uppercase; }
+    .t-badge.gold { background: var(--bronze); }
+
+    .t-check { position: absolute; top: 13px; right: 12px; width: 21px; height: 21px; border-radius: 6px; border: 1.5px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center; transition: all 0.16s ease; }
+    .tile.is-single .t-check { border-radius: 50%; }
+    .tile.selected .t-check { background: var(--navy); border-color: var(--navy); }
+    .t-check svg { opacity: 0; transition: opacity 0.14s ease; }
+    .tile.selected .t-check svg { opacity: 1; }
+
+    .delegate-box { display: none; margin-bottom: 18px; padding: 13px 14px; background: var(--warn-bg); border: 1.5px solid var(--gold); border-radius: var(--r-md); }
+    .delegate-box.open { display: block; }
+    .delegate-label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .delegate-input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--gold); border-radius: var(--r-sm); font-family: var(--sans); font-size: 0.9rem; color: var(--navy); background: #fff; outline: none; }
+    .delegate-input:focus { border-color: var(--navy); }
+    .delegate-hint { font-size: 0.73rem; color: var(--warn); margin-top: 5px; font-weight: 500; }
+
+    .ot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; margin-top: 6px; }
+    .ot-label { font-size: 0.76rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; text-transform: uppercase; }
+    .ot-lang { font-size: 0.72rem; font-weight: 600; color: var(--bronze); }
+    .ot { width: 100%; min-height: 92px; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: var(--r-md); font-family: var(--sans); font-size: 0.9rem; color: var(--text); background: var(--bg); outline: none; resize: vertical; line-height: 1.55; transition: border-color 0.2s ease, background-color 0.2s ease; }
+    .ot:focus { border-color: var(--gold); background: #fff; }
+
+    footer.nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(248,247,242,0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--border); z-index: 150; }
+    .nav-inner { max-width: 780px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .btn-group { display: flex; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 18px; border-radius: var(--r-md); font-family: var(--sans); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; outline: none; transition: all 0.16s ease; }
+    .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(18,41,74,0.16); }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-secondary { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--gold); }
+    .btn-skip { background: transparent; color: var(--muted); font-size: 0.84rem; padding: 10px 10px; }
+    .btn-skip:hover { color: var(--navy); text-decoration: underline; }
+    .kbd-hint { display: none; font-size: 0.7rem; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.16); padding: 2px 6px; border-radius: 4px; }
+    @media (min-width: 768px) { .kbd-hint { display: inline-block; } }
+
+    .verify-box { border-radius: var(--r-md); padding: 13px 15px; font-size: 0.84rem; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .verify-box.checking { background: var(--navy-tint); border: 1px solid var(--navy-border); color: var(--navy); }
+    .verify-box.verified { background: var(--success-bg); border: 1.5px solid rgba(30,126,78,0.35); color: var(--success); }
+    .verify-box.warning { background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn); }
+
+    .done-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .btn-wa { background: #1B9E4B; color: #fff; min-height: 44px; padding: 10px 18px; border-radius: var(--r-md); font-family: var(--sans); font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 7px; }
+    .btn-retry { background: var(--navy); color: #fff; min-height: 36px; padding: 6px 14px; border-radius: var(--r-full); font-family: var(--sans); font-size: 0.78rem; font-weight: 600; cursor: pointer; border: none; }
+
+    .summary-list { display: flex; flex-direction: column; gap: 10px; }
+    .s-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .s-body { flex: 1; min-width: 0; }
+    .s-q { font-size: 0.72rem; font-weight: 700; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+    .s-qtitle { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .s-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .s-tag { background: #fff; border: 1px solid var(--navy-border); border-radius: 6px; padding: 3px 9px; font-size: 0.78rem; font-weight: 500; color: var(--navy); }
+    .s-tag.delegate { background: var(--warn-bg); border-color: var(--gold); color: var(--warn); font-weight: 600; }
+    .s-note { font-size: 0.82rem; color: var(--muted); margin-top: 5px; white-space: pre-wrap; line-height: 1.45; }
+    .s-edit { background: transparent; border: none; color: var(--bronze); font-family: var(--sans); font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 6px 8px; min-height: 36px; white-space: nowrap; }
+    .s-edit:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div id="offlineBanner" class="offline-banner">
+  Working offline. Your answers are saved on this phone and will sync automatically when internet returns.
+</div>
+
+<div id="testBar" class="test-bar" aria-label="Test Mode Navigation">
+  <div class="test-bar-inner">
+    <div class="test-bar-top">
+      <span class="test-bar-title">🧪 TEST MODE — Remaining 8 Questions Preview (Zero Sheet Writes)</span>
+      <div class="test-bar-actions">
+        <button type="button" class="test-pill-btn" id="btnTestSample">✨ Fill Sample</button>
+        <button type="button" class="test-pill-btn" id="btnTestReset">↺ Reset Test</button>
+      </div>
+    </div>
+    <div class="test-jumps" id="testJumps"></div>
+  </div>
+</div>
+
+<div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+
+<header class="site-header">
+  <div class="h-top">
+    <a href="#" class="logo-wrap" onclick="return false;" aria-label="NorthStar Data Advisory">
+      <img src="northstar-logo.png" alt="NorthStar Data Advisory" class="brand-logo-img"
+           onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+      <div class="logo-fallback" id="logoFallback">
+        <div class="brand">NORTH STAR</div>
+        <div class="sub">DATA ADVISORY</div>
+      </div>
+    </a>
+    <div class="h-meta">
+      <span class="client-pill">Final 8 Pending Items</span>
+      <div class="save-ind" id="saveInd">
+        <div class="save-dot"></div>
+        <span id="saveTxt">Saved on this device</span>
+      </div>
+    </div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label" id="progLabel">Remaining Confirmations</div>
+    <div class="session-tag" id="sessionTag"></div>
+  </div>
+</header>
+
+<main>
+  <div class="recovery-banner" id="recoveryBanner">
+    ✓ Your saved answers were restored automatically.
+  </div>
+
+  <!-- INTRO SCREEN -->
+  <div class="screen" id="screen-0">
+    <div class="card">
+      <div class="scope-pill">✅ Only Skipped &amp; Unanswered Items · 8 Quick Taps</div>
+      <h1 class="intro-title">Final 8 Unanswered Confirmations (ROP Sign-Off &amp; AP Edge Cases)</h1>
+      <p class="intro-desc">
+        Thank you for answering Q1–Q11! We filtered out everything already confirmed so you only see the <strong>exact 8 skipped or still-open items</strong> needed for your developer to finish Phase 1 cleanly.<br><br>
+        Just tap the matching choices below (takes ~3 minutes) — if any question belongs to someone else in the team, tap <strong>“Ask someone else in the company”</strong> and type their name.
+      </p>
+      <div class="confirmed-mini">
+        <strong>Already Saved (Not Asked Again Here):</strong><br>
+        • All 7 AP Aging rules (bill-date anchor, sourcing fees inside bills, brand-based origin split, Zoho GRNs, posted Zoho due dates, Net AP credits/payments).<br>
+        • ROP Q1–Q3 (highest-volume primary supplier, hold unbilled items, exclude unresolved inbound &amp; clean stale POs).
+      </div>
+      <div class="intro-meta">
+        <span>📱 <strong>Only 8 short screens</strong></span>
+        <span>⏱ <strong>~3 minutes total</strong></span>
+        <span>👤 <strong>Delegate any step by name</strong></span>
+        <span>🗣 <strong>English or മലയാളം</strong></span>
+      </div>
+      <label class="field-label" for="nameIn">Your Name / Role (optional)</label>
+      <input class="name-input" id="nameIn" type="text" value="" placeholder="Enter your name / role (optional)" autocomplete="name">
+    </div>
+  </div>
+
+  <!-- COMPLETION SCREEN -->
+  <div class="screen" id="screen-done">
+    <div class="card">
+      <div id="verifyBox" class="verify-box checking">
+        <span id="verifyText">🔄 Saving &amp; confirming your answers with NorthStar Google Sheet…</span>
+        <button type="button" class="btn-retry" id="btnRetryVerify" style="display:none">Retry Sync</button>
+      </div>
+      <h1 class="intro-title">All Done — Final 8 Confirmations Saved</h1>
+      <p class="intro-desc">
+        Thank you! Everything is synced to NorthStar's build checklist. Please tap <strong>“Share Summary on WhatsApp”</strong> below as a backup confirmation.
+      </p>
+      <div class="done-actions">
+        <button type="button" class="btn-wa" id="btnWA">📲 Share Summary on WhatsApp</button>
+        <button type="button" class="btn btn-secondary" id="btnEditAll">✏️ Edit Answers</button>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="nav" id="navBar">
+  <div class="nav-inner">
+    <div class="btn-group">
+      <button type="button" class="btn btn-secondary" id="btnBack" style="display:none">← Back</button>
+      <button type="button" class="btn btn-skip" id="btnSkip" style="display:none">Skip</button>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnNext">
+      <span id="btnNextTxt">Let's Start →</span>
+      <span class="kbd-hint">↵ Enter</span>
+    </button>
+  </div>
+</footer>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const IS_TEST_MODE = ["1", "true", "yes"].includes((urlParams.get("test") || "").toLowerCase()) ||
+  (urlParams.get("mode") || "").toLowerCase() === "test";
+
+const CFG = {
+  WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbwrdvKFTwbABnER3RjL66tmX7WtzO8F9dcx5iTPRPcgKj7DGtlWIU2g_U-2N13F_CebjA/exec",
+  SHARED_TOKEN: "ns_vtech_arabia_secret_2026",
+  STORAGE_PREFIX: IS_TEST_MODE ? "northstar_final_gaps_test_" : "northstar_final_gaps_",
+  ACTIVE_ID_KEY: IS_TEST_MODE ? "northstar_final_gaps_test_active_id" : "northstar_final_gaps_active_id",
+  TOTAL_QUESTIONS: 8
+};
+
+/* ============================================================================
+   ONLY THE 8 REMAINING UNANSWERED / SKIPPED QUESTIONS (DEC 12, 2026)
+   ============================================================================ */
+const QUESTIONS = [
+  {
+    "id": 1,
+    "partLabel": "ROP Q4 Follow-Up",
+    "partClass": "rop",
+    "title": "Which Primary Partner legal entity names belong in the Overseas/International lead-time group?",
+    "stats": [
+      {
+        "t": "Ref: ROP PDF Question 4"
+      },
+      {
+        "t": "Exceptions List Needed"
+      }
+    ],
+    "ctx": "<p>On Q11 earlier, you chose <strong>“No — only exact approved entities map there (list exceptions below)”</strong> without typing which names stay in vs out.</p><p><strong>Tap EVERY entity below</strong> (referencing the 4 vendor names from your AP/ROP PDFs) that belongs in the <strong>main overseas lead-time group</strong>, and confirm whether Lookalike Entity #4 stays excluded:</p>",
+    "head": "Tick all entity slots allowed under the overseas lead-time group (Multi-select):",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "allow_etronics_intl_fzco",
+        "ic": "✅",
+        "title": "INCLUDE: Primary Overseas Entity (Account #2 in AP PDF Q1)",
+        "sub": "Main direct overseas supplier entity in Zoho"
+      },
+      {
+        "id": "allow_etronics_midle_east_intl",
+        "ic": "✅",
+        "title": "INCLUDE: Entity 1 Main Partner Account (Account #1 in AP PDF Q1)",
+        "sub": "Main Entity 1 trading partner display name"
+      },
+      {
+        "id": "allow_etronics_me_general_llc",
+        "ic": "✅",
+        "title": "INCLUDE: Entity 2 Main Partner Account (Account #3 in AP PDF Q1)",
+        "sub": "Main Entity 2 trading partner display name"
+      },
+      {
+        "id": "exclude_clikon_etronix_fzco",
+        "ic": "🚫",
+        "title": "EXCLUDE: Lookalike Entity named in ROP PDF Question 4 (do NOT group in overseas bucket)",
+        "sub": "Treat Lookalike Entity as Freight / separate vendor instead",
+        "badge": "Clarify Exception",
+        "badgeGold": true
+      },
+      {
+        "id": "ask_someone",
+        "ic": "👤",
+        "title": "Ask someone else in the company",
+        "sub": "Tap here and type who checks partner legal entity names",
+        "isDelegate": true
+      }
+    ],
+    "ph": "Write any additional vendor name or brand-level lead-time exception..."
+  },
+  {
+    "id": 2,
+    "partLabel": "ROP Q5 (Skipped)",
+    "partClass": "rop",
+    "title": "Formal ROP Activation Sign-Off (ropClassificationApproved = true), Holding Cost % & Dead-Stock Days",
+    "stats": [
+      {
+        "t": "Skipped Earlier on Submit",
+        "alert": true
+      },
+      {
+        "t": "Ref: ROP PDF Question 5"
+      }
+    ],
+    "ctx": "<p>This final screen was left blank when the previous form submitted. Your developer cannot enable live Reorder Point alerts until all three boxes below are ticked:<br>1) <strong>Approve ROP Activation</strong> (<code>ropClassificationApproved = true</code>)<br>2) <strong>Monthly Stock Holding Cost %</strong> (<code>1.5%</code>, <code>2.0%</code>, or Exclude)<br>3) <strong>Dead-Stock Threshold</strong> (see day options under <strong>ROP PDF Q5</strong>)</p>",
+    "head": "Pick 1) Activation + 2) Holding Cost % + 3) Dead-Stock Days (Multi-select):",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "approve_rop_activation_true",
+        "ic": "🚀",
+        "title": "Approve ROP Activation: Set ropClassificationApproved = true (Both Entities)",
+        "sub": "Unlocks live Reorder Point calculations using your confirmed Q8–Q11 rules",
+        "badge": "Required to Unlock",
+        "badgeGold": true
+      },
+      {
+        "id": "holding_cost_1_5pct",
+        "ic": "💰",
+        "title": "Holding Cost Rate: 1.5% monthly",
+        "sub": "Estimated monthly carrying cost of slow/dead stock"
+      },
+      {
+        "id": "holding_cost_2_0pct",
+        "ic": "💰",
+        "title": "Holding Cost Rate: 2.0% monthly",
+        "sub": "Higher monthly carrying cost rate"
+      },
+      {
+        "id": "holding_cost_exclude",
+        "ic": "➖",
+        "title": "Holding Cost Rate: Exclude / Not applicable",
+        "sub": "Do not calculate monthly holding cost in Inventory view"
+      },
+      {
+        "id": "dead_stock_90d_confirmed",
+        "ic": "📦",
+        "title": "Dead-Stock Threshold: First PDF option (confirmed baseline)",
+        "sub": "Matches the confirmed primary option printed on ROP PDF Q5",
+        "badge": "Confirmed Option",
+        "badgeGold": true
+      },
+      {
+        "id": "dead_stock_45_60d",
+        "ic": "📦",
+        "title": "Dead-Stock Threshold: Middle PDF option (45 / 60 days)",
+        "sub": "45+ days Slow (Yellow) / 60+ days Dead Stock (Red)"
+      },
+      {
+        "id": "dead_stock_120d",
+        "ic": "📦",
+        "title": "Dead-Stock Threshold: Third PDF option (120 days)",
+        "sub": "Flag items only after 4 months with zero sales"
+      },
+      {
+        "id": "ask_someone",
+        "ic": "👤",
+        "title": "Ask someone else in the company",
+        "sub": "Tap here and type who gives final Go-Live approval",
+        "isDelegate": true
+      }
+    ],
+    "ph": "Approver Name / Role or any note on Holding Cost % & Dead-Stock days..."
+  },
+  {
+    "id": 3,
+    "partLabel": "AP Follow-Up · Q5",
+    "partClass": "",
+    "title": "13 Mixed-Brand Partner Bills (9 in Entity 1 & 4 in Entity 2) — Zoho tagging mistake or genuine mixed invoices?",
+    "stats": [
+      {
+        "t": "13 Multi-Brand Purchase Bills"
+      },
+      {
+        "t": "Flag: MIXED_BRANDS_IN_PURCHASE_BILL",
+        "alert": true
+      }
+    ],
+    "ctx": "<p>Live Zoho shows <code>9</code> Entity 1 and <code>4</code> Entity 2 primary-partner bills containing 2+ brands on the same bill (longer hub brand + shorter overseas brand together).</p><p>Which rule should apply to those 13 bills?</p>",
+    "head": "Choose how those 13 mixed-brand bills should be handled:",
+    "multi": false,
+    "tiles": [
+      {
+        "id": "incorrect_zoho_brand_tags",
+        "ic": "🔧",
+        "title": "Option A — Wrong Brand Tagging in Zoho (1 real brand per bill; Accounts will fix line tags in Zoho)",
+        "sub": "Hold under MIXED_BRANDS_IN_PURCHASE_BILL until line tags are corrected"
+      },
+      {
+        "id": "genuine_mixed_use_shortest_90d",
+        "ic": "⏳",
+        "title": "Option B1 — Genuine mixed bills: apply shortest brand credit term safely so due dates are never missed",
+        "sub": "Conservative supplier due date rule for mixed bills"
+      },
+      {
+        "id": "genuine_mixed_use_zoho_due",
+        "ic": "📄",
+        "title": "Option B2 — Genuine mixed bills: trust the Zoho Bill Due Date entered on that specific bill",
+        "sub": "Follow Zoho bill due_date directly for mixed bills",
+        "badge": "Simple Rule",
+        "badgeGold": true
+      },
+      {
+        "id": "ask_someone",
+        "ic": "👤",
+        "title": "Ask someone else in the company",
+        "sub": "Tap here and write who checks those 13 mixed bills",
+        "isDelegate": true
+      }
+    ],
+    "ph": "Note if specific mixed bills follow shortest term, longest term, or Zoho Bill Due Date..."
+  },
+  {
+    "id": 4,
+    "partLabel": "AP Follow-Up · Q4",
+    "partClass": "",
+    "title": "Entity 2 Bills in 'pending_approval' Status (2 Open Bills) — include in Open AP or wait?",
+    "stats": [
+      {
+        "t": "2 Unapproved Entity 2 Bills"
+      },
+      {
+        "t": "Status: pending_approval"
+      }
+    ],
+    "ctx": "<p>Zoho Books in Entity 2 has <code>2</code> purchase bills currently sitting in <code>pending_approval</code> status (not yet approved by Accounts/Management).</p>",
+    "head": "How should unapproved ('pending_approval') supplier bills show in AP?",
+    "multi": false,
+    "tiles": [
+      {
+        "id": "exclude_until_approved",
+        "ic": "🚫",
+        "title": "Option B — Exclude them from Open AP until approved in Zoho (Recommended)",
+        "sub": "Only approved Zoho bills count inside confirmed Open AP totals",
+        "badge": "Cleanest Accounting",
+        "badgeGold": true
+      },
+      {
+        "id": "show_separate_pending_bucket",
+        "ic": "📋",
+        "title": "Option C — Show them separately as 'Pending Approval Liabilities' (outside approved Open AP)",
+        "sub": "Visible on screen without inflating approved payables"
+      },
+      {
+        "id": "include_in_open_ap_now",
+        "ic": "➕",
+        "title": "Option A — Include them in Open AP immediately, even before Zoho approval",
+        "sub": "Count all entered bills as payable right away"
+      },
+      {
+        "id": "ask_someone",
+        "ic": "👤",
+        "title": "Ask someone else in the company",
+        "sub": "Tap here and enter who approves Entity 2 Zoho bills",
+        "isDelegate": true
+      }
+    ],
+    "ph": "Any comment on pending_approval bills in either entity..."
+  },
+  {
+    "id": 5,
+    "partLabel": "AP Follow-Up · Q3",
+    "partClass": "",
+    "title": "Entity 1 Own-Brand Lines (3 brands) & Market Product Lines — fixed supplier terms or Zoho due date?",
+    "stats": [
+      {
+        "t": "Own-Brand & Market Product Lines"
+      },
+      {
+        "t": "Previously Listed Under AP Q3"
+      }
+    ],
+    "ctx": "<p>For Entity 1 <strong>Own-Brand lines</strong> and <strong>Market Product lines</strong> (covered under your earlier AP terms checklist), confirm whether to use each bill's posted Zoho <code>due_date</code> or fixed contractual days.</p>",
+    "head": "Confirm supplier credit rule for Own-Brand & Market Product lines:",
+    "multi": false,
+    "tiles": [
+      {
+        "id": "follow_zoho_due_date_for_both",
+        "ic": "📄",
+        "title": "Option A — Trust the Due Date already entered on each Zoho bill",
+        "sub": "Use Zoho bill due_date directly (flag Missing Due Date if blank)",
+        "badge": "Clean Fallback",
+        "badgeGold": true
+      },
+      {
+        "id": "details_typed_below",
+        "ic": "✍️",
+        "title": "Option B — Fixed terms apply (I typed Supplier, Origin, Credit Days & Start Date below)",
+        "sub": "Specify fixed credit days for Own-Brand and/or Market Product lines below"
+      },
+      {
+        "id": "still_pending_both",
+        "ic": "⏳",
+        "title": "Option C — Keep marked as PENDING for now",
+        "sub": "Developer flags them Pending rather than assuming"
+      },
+      {
+        "id": "ask_someone",
+        "ic": "👤",
+        "title": "Ask someone else in the company",
+        "sub": "Tap here and name who handles Entity 1 purchasing / supplier terms",
+        "isDelegate": true
+      }
+    ],
+    "ph": "If Option B, write Supplier | Origin | Credit Days | Start Date | Extra Fee..."
+  },
+  {
+    "id": 6,
+    "partLabel": "AP Follow-Up · Q6",
+    "partClass": "",
+    "title": "Supplier AP Overdue Alert Policy — Start on Day 1 & Severity Tiers (1–30d / 31–60d / 61–90d / 91+d)",
+    "stats": [
+      {
+        "t": "Separate Policy From Customer AR"
+      },
+      {
+        "t": "4 Overdue Age Buckets"
+      }
+    ],
+    "ctx": "<p>Customer AR thresholds are not copied automatically to Supplier Payables (AP). Confirm whether supplier overdue counts from <strong>Day 1 after Due Date</strong>, and confirm the alert severity for <code>1–30d</code>, <code>31–60d</code>, <code>61–90d</code>, and <code>91+d</code>.</p>",
+    "head": "Choose supplier AP overdue start day & severity escalation:",
+    "multi": false,
+    "tiles": [
+      {
+        "id": "day1_start_progressive_4tiers",
+        "ic": "🚦",
+        "title": "Option A — Start Day 1 after Due Date: 1–30d (Low/Yellow) → 31–60d (Medium/Amber) → 61–90d (High/Orange) → 91+d (Critical/Red)",
+        "sub": "Standard 4-bucket escalation matching your AP policy",
+        "badge": "Recommended",
+        "badgeGold": true
+      },
+      {
+        "id": "day1_start_stricter_tiers",
+        "ic": "🚨",
+        "title": "Option B — Stricter escalation: 1–30d (Warning/Amber) → 31–60d (High/Red) → 61–90d & 91+d (Critical Red)",
+        "sub": "Alerts management earlier on supplier delays"
+      },
+      {
+        "id": "custom_ap_tiers_below",
+        "ic": "✍️",
+        "title": "Option C — Different AP periods or start rule (write exact policy below)",
+        "sub": "Specify your custom severity per bucket below"
+      },
+      {
+        "id": "ask_someone",
+        "ic": "👤",
+        "title": "Ask someone else in the company",
+        "sub": "Tap here and type who sets supplier payment policy",
+        "isDelegate": true
+      }
+    ],
+    "ph": "Write custom AP overdue tiers or grace-period note (if any)..."
+  },
+  {
+    "id": 7,
+    "partLabel": "Earlier Q10 (Skipped)",
+    "partClass": "hyg",
+    "title": "Google Sheet (Field Visits) Link & 1 Sample Hypermarket Sell-Out Excel — status check?",
+    "stats": [
+      {
+        "t": "Skipped on Earlier Form",
+        "alert": true
+      },
+      {
+        "t": "Queued After Core Zoho Sync"
+      }
+    ],
+    "ctx": "<p>After core Zoho modules finish, your developer connects <strong>Field Visits</strong> (Google Sheet) and <strong>Hypermarket Sell-Out</strong> (Excel upload). Please share the current status (or paste the Google Sheet URL below).</p>",
+    "head": "Where do we stand on the Field Visits Sheet link & sample Sell-Out Excel?",
+    "multi": false,
+    "tiles": [
+      {
+        "id": "sharing_both_this_week",
+        "ic": "🚀",
+        "title": "Option A — Will share the field_visits Google Sheet link + 1 sample Sell-Out Excel on WhatsApp today/this week",
+        "sub": "Paste Sheet link below or send both directly in WhatsApp chat",
+        "badge": "Unblocks Next Sprint",
+        "badgeGold": true
+      },
+      {
+        "id": "sheet_ready_lulu_later",
+        "ic": "📄",
+        "title": "Option B — Field Visits Google Sheet is ready now; Sell-Out Excel sample will follow in a few days",
+        "sub": "Start connecting Field Visits first"
+      },
+      {
+        "id": "need_northstar_template_setup",
+        "ic": "🛠️",
+        "title": "Option C — Team needs NorthStar to set up the Field Visits Google Sheet / template together",
+        "sub": "NorthStar will share the clean sheet and set permissions"
+      },
+      {
+        "id": "ask_someone",
+        "ic": "👤",
+        "title": "Ask someone else in the company",
+        "sub": "Tap here and type who handles Sales Coordinator sheet / hypermarket portal",
+        "isDelegate": true
+      }
+    ],
+    "ph": "Paste Google Sheet link here (if ready), or write who has hypermarket portal access..."
+  },
+  {
+    "id": 8,
+    "partLabel": "Zoho Cleanup · Optional",
+    "partClass": "hyg",
+    "title": "4 Quick Zoho Bookkeeping Checks — Sister-Entity Cash Bills, 0% Retail Tax, Direct COGS & Branch Expenses",
+    "stats": [
+      {
+        "t": "5 Large Sister-Entity Cash Bills"
+      },
+      {
+        "t": "3 Small Entity 2 Hygiene Items"
+      }
+    ],
+    "ctx": "<p>Final bookkeeping check from our Zoho audit — tick whichever ones you confirm right now (or tap <strong>Ask someone else</strong> for Accounts to reply later):</p><p>• <strong>1) Entity 1 — 5 large cash bills from the separate sister business:</strong> Confirm 100% belong outside core trading.<br>• <strong>2) Entity 2 — 0% tax on 4 retail accessory items:</strong> Confirm whether tax should be standard 5% or genuinely 0% exempt.<br>• <strong>3) Entity 2 — 5 vendor purchase lines coded directly to COGS:</strong> Confirm whether Accounts will reclassify to Inventory Asset.<br>• <strong>4) Entity 2 — Nov operating expenses all booked under Retail Outlet:</strong> Confirm whether intended or split with Head Office.</p>",
+    "head": "Tick every Zoho bookkeeping item you can confirm right now (Multi-select):",
+    "multi": true,
+    "tiles": [
+      {
+        "id": "confirm_5_cw_bills_carwash",
+        "ic": "🚗",
+        "title": "Confirm: All 5 large sister-entity cash bills belong outside core trading — keep excluded",
+        "sub": "Cleanly excludes them from trading revenue & AR"
+      },
+      {
+        "id": "oman_0vat_mocol_fix_or_ok",
+        "ic": "🧾",
+        "title": "Confirmed Entity 2 zero-tax item note typed below (either genuine 0% exempt or Accounts will fix to 5%)",
+        "sub": "Write quick 1-word status below (Exempt vs Fix to 5%)"
+      },
+      {
+        "id": "oman_cogs_luma_cleanup",
+        "ic": "📦",
+        "title": "Accounts will reclassify the direct-COGS purchase lines to Inventory Asset in Zoho",
+        "sub": "Alerts automatically clear once updated in Zoho"
+      },
+      {
+        "id": "oman_nov_expenses_ok",
+        "ic": "🏢",
+        "title": "Entity 2 Nov expenses under Retail Outlet are intentional (or note split below)",
+        "sub": "Confirms whether Entity 2 P&L shows Retail vs Head Office separately"
+      },
+      {
+        "id": "ask_someone",
+        "ic": "👤",
+        "title": "Ask someone else in the company (e.g. Accounts Head / Entity 2 Accountant)",
+        "sub": "Tap here to delegate these Zoho bookkeeping checks directly to Accounts",
+        "isDelegate": true,
+        "badge": "Best for Accounts",
+        "badgeGold": true
+      }
+    ],
+    "ph": "Quick notes for Accounts (e.g. 0% tax = fix to 5%, sister cash bills = exclude, expenses = Retail OK)..."
+  }
+];
+
+/* ============================================================================
+   SYNC, FAIL-LOUD VERIFY, DELEGATION & RESUME ENGINE
+   ============================================================================ */
+class FinalGapsEngine {
+  constructor() {
+    this.sessionId       = this._initSessionId();
+    this.storageKey      = CFG.STORAGE_PREFIX + this.sessionId;
+    this.state           = this._loadLocal();
+    this._debounce       = null;
+    this._syncInFlight   = false;
+    this._queuedSync     = false;
+    this._inFlightPromise = null;
+  }
+
+  _initSessionId() {
+    if (IS_TEST_MODE) return "test_final_gaps_preview";
+    const params = new URLSearchParams(window.location.search);
+    let id = (params.get("id") || "").trim();
+    if (!id) {
+      try {
+        const savedActive = localStorage.getItem(CFG.ACTIVE_ID_KEY);
+        if (savedActive) id = savedActive;
+      } catch (e) {}
+    }
+    if (!id) {
+      id = "final_gaps_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    }
+    try { localStorage.setItem(CFG.ACTIVE_ID_KEY, id); } catch (e) {}
+    if (params.get("id") !== id) {
+      params.set("id", id);
+      window.history.replaceState({ step: 0 }, "", window.location.pathname + "?" + params.toString());
+    }
+    return id;
+  }
+
+  _loadLocal() {
+    try {
+      const raw = localStorage.getItem(this.storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch (e) {}
+    return {
+      sessionId: this.sessionId,
+      name: "",
+      currentStep: 0,
+      isCompleted: false,
+      answers: {},
+      pendingSync: false,
+      startedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  getAnswer(qId) {
+    const a = (this.state.answers && this.state.answers[qId]) || {};
+    return {
+      selected:    Array.isArray(a.selected) ? a.selected.slice() : [],
+      selectedIds: Array.isArray(a.selectedIds) ? a.selectedIds.slice() : [],
+      delegateTo:  typeof a.delegateTo === "string" ? a.delegateTo : "",
+      note:        typeof a.note === "string" ? a.note : ""
+    };
+  }
+
+  setAnswer(qId, selected, selectedIds, delegateTo, note, immediateFlush = false) {
+    if (!this.state.answers) this.state.answers = {};
+    this.state.answers[qId] = {
+      selected:    Array.isArray(selected) ? selected : [],
+      selectedIds: Array.isArray(selectedIds) ? selectedIds : [],
+      delegateTo:  typeof delegateTo === "string" ? delegateTo : "",
+      note:        typeof note === "string" ? note : ""
+    };
+    this._saveLocal(true);
+    if (immediateFlush) this.flushSync(false);
+    else this._scheduleSync();
+  }
+
+  _saveLocal(markPending = false) {
+    this.state.sessionId = this.sessionId;
+    this.state.updatedAt = new Date().toISOString();
+    if (markPending) this.state.pendingSync = true;
+    try {
+      localStorage.setItem(this.storageKey, JSON.stringify(this.state));
+      localStorage.setItem(CFG.ACTIVE_ID_KEY, this.sessionId);
+    } catch (e) {}
+    if (IS_TEST_MODE) {
+      this.setSaveUI("Test Mode (Local Only)", "pending");
+    } else if (!navigator.onLine) {
+      this.setSaveUI("Saved on device (offline)", "pending");
+    } else if (this.state.pendingSync) {
+      this.setSaveUI("Saved on device", "");
+    }
+  }
+
+  setSaveUI(text, cls) {
+    const ind = document.getElementById("saveInd");
+    const txt = document.getElementById("saveTxt");
+    if (ind) ind.className = "save-ind" + (cls ? " " + cls : "");
+    if (txt) txt.textContent = text;
+  }
+
+  _scheduleSync() {
+    clearTimeout(this._debounce);
+    this._debounce = setTimeout(() => this.flushSync(false), 650);
+  }
+
+  buildPayload() {
+    const formattedAnswers = {
+      _intro: {
+        name: (this.state.name || "").trim() || "Management / Accounts",
+        startedAt: this.state.startedAt
+      },
+      _questionnaireType: "Q9_Remaining_8_Unanswered_Gaps",
+      _finalNote: "[REMAINING 8 UNANSWERED / SKIPPED ITEMS — DEC 12]"
+    };
+
+    for (let i = 1; i <= CFG.TOTAL_QUESTIONS; i++) {
+      const a = this.getAnswer(i);
+      const del = (a.delegateTo || "").trim();
+      const rawNote = (a.note || "").trim();
+      const sheetNote = del
+        ? (`[Ask Someone Else: ${del}]` + (rawNote ? " | " + rawNote : ""))
+        : rawNote;
+
+      formattedAnswers[i] = {
+        selected:    a.selected,
+        selectedIds: a.selectedIds,
+        delegateTo:  del,
+        note:        sheetNote,
+        rawNote:     rawNote
+      };
+    }
+
+    return JSON.stringify({
+      token:       CFG.SHARED_TOKEN,
+      sessionId:   this.sessionId,
+      currentStep: this.state.currentStep || 0,
+      isCompleted: !!this.state.isCompleted,
+      answers:     formattedAnswers,
+      userAgent:   navigator.userAgent,
+      timestamp:   new Date().toISOString()
+    });
+  }
+
+  flushSync(isLifecycleUnload = false) {
+    clearTimeout(this._debounce);
+    if (IS_TEST_MODE) {
+      this.state.pendingSync = false;
+      this.setSaveUI("Test Mode (No Sheet Sync)", "pending");
+      return Promise.resolve(true);
+    }
+    const bodyStr = this.buildPayload();
+
+    if (isLifecycleUnload) {
+      if (navigator.sendBeacon) {
+        try { navigator.sendBeacon(CFG.WEBHOOK_URL, new Blob([bodyStr], { type: "text/plain;charset=UTF-8" })); } catch (e) {}
+      }
+      try {
+        fetch(CFG.WEBHOOK_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: bodyStr });
+      } catch (e) {}
+      return Promise.resolve(false);
+    }
+
+    if (!navigator.onLine) {
+      this._saveLocal(true);
+      return Promise.resolve(false);
+    }
+
+    if (this._syncInFlight) {
+      this._queuedSync = true;
+      return this._inFlightPromise || Promise.resolve(false);
+    }
+
+    this._syncInFlight = true;
+    this._queuedSync = false;
+    this.setSaveUI("Syncing...", "syncing");
+
+    this._inFlightPromise = fetch(CFG.WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: bodyStr
+    })
+    .then(() => {
+      this._syncInFlight = false;
+      if (this._queuedSync) return this.flushSync(false);
+      this.state.pendingSync = false;
+      this._saveLocal(false);
+      this.setSaveUI("Synced", "synced");
+      return true;
+    })
+    .catch(() => {
+      this._syncInFlight = false;
+      this._saveLocal(true);
+      this.setSaveUI("Sync failed — retry pending", "pending");
+      return false;
+    });
+
+    return this._inFlightPromise;
+  }
+
+  async verifySavedOnServer() {
+    if (IS_TEST_MODE) return { ok: true, testMode: true };
+    const url = `${CFG.WEBHOOK_URL}?action=get&id=${encodeURIComponent(this.sessionId)}&token=${encodeURIComponent(CFG.SHARED_TOKEN)}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const res = await fetch(url, { method: "GET", cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) return { ok: false, reason: "HTTP " + res.status };
+      const data = await res.json();
+      if (!data || !data.found) return { ok: false, reason: "Row not visible yet" };
+      if (this.state.isCompleted && !data.isCompleted) return { ok: false, reason: "Completion still updating" };
+      return { ok: true, data };
+    } catch (err) {
+      clearTimeout(timer);
+      return { ok: false, reason: err.name === "AbortError" ? "Timeout" : (err.message || "Fetch verification failed") };
+    }
+  }
+
+  async resumeFromServer() {
+    if (IS_TEST_MODE || !navigator.onLine) return false;
+    try {
+      const url = `${CFG.WEBHOOK_URL}?action=get&id=${encodeURIComponent(this.sessionId)}&token=${encodeURIComponent(CFG.SHARED_TOKEN)}`;
+      const res = await fetch(url, { method: "GET", cache: "no-store" });
+      if (!res.ok) {
+        this.setSaveUI("Server check failed (HTTP " + res.status + ")", "pending");
+        return false;
+      }
+      const d = await res.json();
+      if (!d || !d.found || !d.answers) return false;
+
+      let restoredAny = false;
+      if (d.answers._intro && d.answers._intro.name) {
+        this.state.name = d.answers._intro.name;
+        restoredAny = true;
+      }
+
+      if (!this.state.answers) this.state.answers = {};
+      for (let i = 1; i <= CFG.TOTAL_QUESTIONS; i++) {
+        const srv = d.answers[String(i)];
+        if (!srv) continue;
+        const loc = this.state.answers[i];
+        const hasLocal = loc && (
+          (loc.selected && loc.selected.length > 0) ||
+          (loc.delegateTo && loc.delegateTo.trim() !== "") ||
+          (loc.note && loc.note.trim() !== "")
+        );
+        if (!hasLocal) {
+          const sel = Array.isArray(srv.selected) ? srv.selected : [];
+          let selIds = Array.isArray(srv.selectedIds) ? srv.selectedIds : [];
+          if (selIds.length === 0 && sel.length > 0) {
+            const q = QUESTIONS.find(x => x.id === i);
+            if (q) selIds = q.tiles.filter(t => sel.includes(t.id) || sel.includes(t.title)).map(t => t.id);
+          }
+          const del = typeof srv.delegateTo === "string" ? srv.delegateTo : "";
+          const noteVal = typeof srv.rawNote === "string" ? srv.rawNote : (srv.note || "");
+          if (sel.length > 0 || del.trim() !== "" || noteVal.trim() !== "") {
+            this.state.answers[i] = { selected: sel, selectedIds: selIds, delegateTo: del, note: noteVal };
+            restoredAny = true;
+          }
+        }
+      }
+
+      if (d.isCompleted && !this.state.isCompleted && !this.state.pendingSync) {
+        this.state.isCompleted = true;
+        this.state.currentStep = CFG.TOTAL_QUESTIONS + 1;
+        restoredAny = true;
+      } else if ((d.currentStep || 0) > (this.state.currentStep || 0) && !this.state.pendingSync) {
+        this.state.currentStep = d.currentStep;
+        restoredAny = true;
+      }
+
+      if (restoredAny) this._saveLocal(false);
+      this.setSaveUI("Synced", "synced");
+      return restoredAny;
+    } catch (e) {
+      this.setSaveUI("Server fetch failed — retry pending", "pending");
+      return false;
+    }
+  }
+}
+
+let engine;
+let currentStep = 0;
+
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[m]));
+}
+
+function buildQuestionScreens() {
+  const main = document.querySelector("main");
+  const doneEl = document.getElementById("screen-done");
+
+  QUESTIONS.forEach(q => {
+    const sec = document.createElement("div");
+    sec.className = "screen";
+    sec.id = "screen-" + q.id;
+
+    const statsHtml = (q.stats || []).map(s => `<span class="q-stat${s.alert ? " alert" : ""}">${esc(s.t)}</span>`).join("");
+    const checkSvg = q.multi
+      ? `<svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5 5 4.5 8 10.5 2"/></svg>`
+      : `<svg width="10" height="10" viewBox="0 0 10 10" fill="#FFFFFF"><circle cx="5" cy="5" r="4"></circle></svg>`;
+
+    const tilesHtml = q.tiles.map(t => `
+      <div class="tile ${q.multi ? "is-multi" : "is-single"}${t.isDelegate ? " delegate-tile" : ""}"
+           id="tile_${q.id}_${t.id}"
+           role="${q.multi ? "checkbox" : "radio"}"
+           aria-checked="false"
+           tabindex="0"
+           onclick="handleTileTap(${q.id}, '${t.id}')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleTileTap(${q.id}, '${t.id}');}">
+        <span class="t-icon">${t.ic}</span>
+        <div class="t-body">
+          <div class="t-title">${esc(t.title)}</div>
+          ${t.sub ? `<div class="t-sub">${esc(t.sub)}</div>` : ""}
+          ${t.badge ? `<span class="t-badge${t.badgeGold ? " gold" : ""}">${esc(t.badge)}</span>` : ""}
+        </div>
+        <div class="t-check">${checkSvg}</div>
+      </div>`).join("");
+
+    sec.innerHTML = `
+      <div class="card">
+        <div class="q-head-row">
+          <span class="q-num">Question ${q.id} of ${CFG.TOTAL_QUESTIONS}</span>
+          <div class="q-badges">
+            <span class="q-part${q.partClass ? " " + q.partClass : ""}">${esc(q.partLabel)}</span>
+            <span class="q-rule">${q.multi ? "Pick all that apply" : "Choose 1 option"}</span>
+          </div>
+        </div>
+        <h2 class="q-title">${esc(q.title)}</h2>
+        ${statsHtml ? `<div class="q-stats">${statsHtml}</div>` : ""}
+        <div class="q-ctx">${q.ctx}</div>
+        <div class="tiles-head">${esc(q.head)}</div>
+        <div class="tiles-grid">${tilesHtml}</div>
+
+        <div class="delegate-box" id="delegateBox-${q.id}">
+          <label class="delegate-label" for="delegateIn-${q.id}">👤 Who should we ask in the company? (Name / Role)</label>
+          <input type="text"
+                 class="delegate-input"
+                 id="delegateIn-${q.id}"
+                 placeholder="e.g. Senior Accounts, Purchasing, Management..."
+                 oninput="handleDelegateInput(${q.id}, this.value)" />
+          <div class="delegate-hint">Type their name/role so our team follows up directly with them — you can move right on to the next question!</div>
+        </div>
+
+        <div class="ot-head">
+          <span class="ot-label">Exact Details / Notes (Optional)</span>
+          <span class="ot-lang">English / മലയാളം</span>
+        </div>
+        <textarea class="ot" id="ot-${q.id}" rows="3" placeholder="${esc(q.ph)}" oninput="handleNoteChange(${q.id}, this)"></textarea>
+      </div>`;
+    main.insertBefore(sec, doneEl);
+  });
+}
+
+function handleTileTap(qId, tileId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  const ans = engine.getAnswer(qId);
+  let ids = ans.selectedIds.slice();
+  if (!q.multi) {
+    ids = ids.includes(tileId) ? [] : [tileId];
+  } else {
+    if (tileId === "ask_someone") {
+      ids = ids.includes("ask_someone") ? [] : ["ask_someone"];
+    } else {
+      ids = ids.filter(id => id !== "ask_someone");
+      ids = ids.includes(tileId) ? ids.filter(id => id !== tileId) : [...ids, tileId];
+    }
+  }
+  const labels = q.tiles.filter(t => ids.includes(t.id)).map(t => t.title);
+  const ta = document.getElementById("ot-" + qId);
+  const delIn = document.getElementById("delegateIn-" + qId);
+  engine.setAnswer(qId, labels, ids, delIn ? delIn.value : ans.delegateTo, ta ? ta.value : ans.note, true);
+  syncTileDOM(qId);
+  if (tileId === "ask_someone" && ids.includes("ask_someone") && delIn) {
+    setTimeout(() => delIn.focus(), 60);
+  }
+}
+
+function handleDelegateInput(qId, val) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  const ans = engine.getAnswer(qId);
+  let ids = ans.selectedIds.slice();
+  if (val.trim() !== "" && !ids.includes("ask_someone")) {
+    ids = q.multi ? [...ids.filter(id => id !== "ask_someone"), "ask_someone"] : ["ask_someone"];
+  }
+  const labels = q.tiles.filter(t => ids.includes(t.id)).map(t => t.title);
+  const ta = document.getElementById("ot-" + qId);
+  engine.setAnswer(qId, labels, ids, val, ta ? ta.value : ans.note, false);
+  syncTileDOM(qId);
+}
+
+function handleNoteChange(qId, el) {
+  el.style.height = "auto";
+  el.style.height = Math.max(92, el.scrollHeight) + "px";
+  const ans = engine.getAnswer(qId);
+  const delIn = document.getElementById("delegateIn-" + qId);
+  engine.setAnswer(qId, ans.selected, ans.selectedIds, delIn ? delIn.value : ans.delegateTo, el.value, false);
+}
+
+function syncTileDOM(qId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  const ans = engine.getAnswer(qId);
+  let delegateSelected = false;
+  q.tiles.forEach(t => {
+    const el = document.getElementById(`tile_${qId}_${t.id}`);
+    if (el) {
+      const on = ans.selectedIds.includes(t.id) || ans.selected.includes(t.title);
+      el.classList.toggle("selected", on);
+      el.setAttribute("aria-checked", on ? "true" : "false");
+      if (t.isDelegate && on) delegateSelected = true;
+    }
+  });
+  const delBox = document.getElementById("delegateBox-" + qId);
+  if (delBox) {
+    const shouldOpen = delegateSelected || (ans.delegateTo && ans.delegateTo.trim() !== "");
+    delBox.classList.toggle("open", !!shouldOpen);
+  }
+}
+
+function restoreQuestionUI(qId) {
+  const ans = engine.getAnswer(qId);
+  const delIn = document.getElementById("delegateIn-" + qId);
+  if (delIn) delIn.value = ans.delegateTo || "";
+  syncTileDOM(qId);
+  const ta = document.getElementById("ot-" + qId);
+  if (ta) {
+    ta.value = ans.note || "";
+    ta.style.height = "auto";
+    ta.style.height = Math.max(92, ta.scrollHeight) + "px";
+  }
+}
+
+function goToStep(stepNum, pushHistory = true) {
+  if (stepNum < 0) stepNum = 0;
+  if (stepNum > CFG.TOTAL_QUESTIONS + 1) stepNum = CFG.TOTAL_QUESTIONS + 1;
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active", "visible"));
+  const targetId = stepNum === 0 ? "screen-0" : stepNum > CFG.TOTAL_QUESTIONS ? "screen-done" : "screen-" + stepNum;
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl) return;
+  targetEl.classList.add("active");
+  requestAnimationFrame(() => targetEl.classList.add("visible"));
+
+  if (stepNum === 0) {
+    const nameIn = document.getElementById("nameIn");
+    if (nameIn && engine.state.name !== undefined) nameIn.value = engine.state.name;
+  } else if (stepNum <= CFG.TOTAL_QUESTIONS) {
+    restoreQuestionUI(stepNum);
+  }
+
+  const pct = stepNum === 0 ? 0 : Math.min(Math.round((stepNum / CFG.TOTAL_QUESTIONS) * 100), 100);
+  document.getElementById("progFill").style.width = pct + "%";
+  const activeQ = QUESTIONS.find(x => x.id === stepNum);
+  document.getElementById("progLabel").textContent =
+    stepNum === 0 ? "Remaining 8 Items Overview" :
+    stepNum > CFG.TOTAL_QUESTIONS ? "Completed — Review Summary" :
+    `${activeQ ? activeQ.partLabel : "Step " + stepNum} · Question ${stepNum} of ${CFG.TOTAL_QUESTIONS}`;
+
+  const btnBack = document.getElementById("btnBack"), btnSkip = document.getElementById("btnSkip"),
+        btnNextTx = document.getElementById("btnNextTxt"), navBar = document.getElementById("navBar");
+  if (stepNum > CFG.TOTAL_QUESTIONS) {
+    navBar.style.display = "none";
+  } else {
+    navBar.style.display = "";
+    btnBack.style.display = stepNum > 0 ? "" : "none";
+    btnSkip.style.display = stepNum > 0 ? "" : "none";
+    btnNextTx.textContent = stepNum === 0 ? "Let's Start →" : stepNum === CFG.TOTAL_QUESTIONS ? "Submit Answers →" : "Next →";
+  }
+
+  currentStep = stepNum;
+  engine.state.currentStep = stepNum;
+  if (stepNum <= CFG.TOTAL_QUESTIONS) engine.state.isCompleted = false;
+  engine._saveLocal(false);
+  if (pushHistory) window.history.pushState({ step: stepNum }, "", window.location.href);
+  if (IS_TEST_MODE) document.querySelectorAll(".test-pill-btn[data-step]").forEach(b => b.classList.toggle("active", Number(b.dataset.step) === stepNum));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function handleNext() {
+  if (currentStep === 0) {
+    const n = document.getElementById("nameIn");
+    if (n) engine.state.name = n.value.trim();
+    engine.flushSync(false);
+    goToStep(1, true);
+    return;
+  }
+  if (currentStep < CFG.TOTAL_QUESTIONS) {
+    engine.flushSync(false);
+    goToStep(currentStep + 1, true);
+    return;
+  }
+  completeAndVerify();
+}
+
+function completeAndVerify() {
+  engine.state.isCompleted = true;
+  engine.state.currentStep = CFG.TOTAL_QUESTIONS + 1;
+  engine._saveLocal(true);
+  renderSummary();
+  goToStep(CFG.TOTAL_QUESTIONS + 1, true);
+  runPostSubmitVerification();
+}
+
+async function runPostSubmitVerification() {
+  const box = document.getElementById("verifyBox"), txt = document.getElementById("verifyText"), retry = document.getElementById("btnRetryVerify");
+  box.className = "verify-box checking";
+  txt.textContent = "🔄 Saving & verifying answers with NorthStar Google Sheet...";
+  retry.style.display = "none";
+  await engine.flushSync(false);
+
+  if (IS_TEST_MODE) {
+    box.className = "verify-box warning";
+    txt.textContent = "🧪 Test Mode: Summary preview looks ready! Nothing was sent to Google Sheets.";
+    return;
+  }
+
+  let check = { ok: false, reason: "Pending" };
+  for (const wait of [1200, 1800, 2200]) {
+    await new Promise(r => setTimeout(r, wait));
+    check = await engine.verifySavedOnServer();
+    if (check.ok) break;
+  }
+
+  if (check.ok) {
+    box.className = "verify-box verified";
+    txt.textContent = `✓ Confirmed saved & verified on NorthStar server (Ref: ${engine.sessionId})`;
+    retry.style.display = "none";
+  } else {
+    box.className = "verify-box warning";
+    txt.textContent = `⚠️ Saved on device, server read-back failed (${check.reason}). Tap Retry Sync or share on WhatsApp.`;
+    retry.style.display = "inline-block";
+  }
+}
+
+function renderSummary() {
+  const list = document.getElementById("summaryList");
+  list.innerHTML = "";
+  QUESTIONS.forEach(q => {
+    const ans = engine.getAnswer(q.id);
+    const item = document.createElement("div");
+    item.className = "s-item";
+    const tagsHtml = ans.selected.length > 0
+      ? `<div class="s-tags">${ans.selected.map(lbl => `<span class="s-tag">${esc(lbl)}</span>`).join("")}${ans.delegateTo && ans.delegateTo.trim() ? `<span class="s-tag delegate">Ask: ${esc(ans.delegateTo.trim())}</span>` : ""}</div>`
+      : (ans.delegateTo && ans.delegateTo.trim()
+          ? `<div class="s-tags"><span class="s-tag delegate">Ask: ${esc(ans.delegateTo.trim())}</span></div>`
+          : `<div class="s-tags"><span class="s-tag" style="color:var(--subtle);">Skipped / Not selected</span></div>`);
+    const noteHtml = ans.note && ans.note.trim() ? `<div class="s-note">${esc(ans.note.trim())}</div>` : "";
+    item.innerHTML = `
+      <div class="s-body">
+        <div class="s-q">${esc(q.partLabel)} · Question ${q.id} of ${CFG.TOTAL_QUESTIONS}</div>
+        <div class="s-qtitle">${esc(q.title)}</div>
+        ${tagsHtml}${noteHtml}
+      </div>
+      <button type="button" class="s-edit" onclick="jumpEdit(${q.id})">Edit</button>`;
+    list.appendChild(item);
+  });
+}
+
+function jumpEdit(qId) {
+  engine.state.isCompleted = false;
+  engine._saveLocal(false);
+  goToStep(qId, true);
+}
+
+function shareWhatsApp() {
+  const lines = [
+    "*NorthStar Data Advisory — Remaining 8 Unanswered Confirmations*",
+    `Session ID: ${engine.sessionId}`,
+    `Responder: ${engine.state.name || "Management / Accounts"}`,
+    ""
+  ];
+  QUESTIONS.forEach(q => {
+    const ans = engine.getAnswer(q.id);
+    lines.push(`*Q${q.id} (${q.partLabel}): ${q.title}*`);
+    lines.push(`Pick: ${ans.selected.length ? ans.selected.join("; ") : "(skipped)"}`);
+    if (ans.delegateTo && ans.delegateTo.trim()) lines.push(`Ask Person: ${ans.delegateTo.trim()}`);
+    if (ans.note && ans.note.trim()) lines.push(`Note: ${ans.note.trim()}`);
+    lines.push("");
+  });
+  window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+
+function initTestModeUI() {
+  if (!IS_TEST_MODE) return;
+  const bar = document.getElementById("testBar"), jumps = document.getElementById("testJumps");
+  bar.classList.add("show");
+  const steps = [{ s: 0, lbl: "Intro" }];
+  for (let i = 1; i <= CFG.TOTAL_QUESTIONS; i++) steps.push({ s: i, lbl: "Q" + i });
+  steps.push({ s: CFG.TOTAL_QUESTIONS + 1, lbl: "Summary" });
+  jumps.innerHTML = steps.map(x => `<button type="button" class="test-pill-btn" data-step="${x.s}">${x.lbl}</button>`).join("");
+  jumps.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = Number(btn.dataset.step);
+      if (target > CFG.TOTAL_QUESTIONS) renderSummary();
+      goToStep(target, false);
+    });
+  });
+  document.getElementById("btnTestSample").addEventListener("click", () => {
+    engine.state.name = "Test Preview (Mgmt & Accounts)";
+    QUESTIONS.forEach(q => {
+      if (q.id === 1) {
+        const picks = [q.tiles[0], q.tiles[1], q.tiles[3]];
+        engine.state.answers[q.id] = {
+          selected: picks.map(p => p.title),
+          selectedIds: picks.map(p => p.id),
+          delegateTo: "",
+          note: "Sample Q1 vendor mapping"
+        };
+      } else if (q.id === 2) {
+        const picks = [q.tiles[0], q.tiles[1], q.tiles[4]];
+        engine.state.answers[q.id] = {
+          selected: picks.map(p => p.title),
+          selectedIds: picks.map(p => p.id),
+          delegateTo: "",
+          note: "Approved Dec 12"
+        };
+      } else if (q.id === 8) {
+        const delTile = q.tiles.find(t => t.isDelegate);
+        engine.state.answers[q.id] = {
+          selected: [delTile.title],
+          selectedIds: [delTile.id],
+          delegateTo: "Accounts Team",
+          note: "Accounts checking final Zoho hygiene items"
+        };
+      } else {
+        const pick = q.tiles[0];
+        engine.state.answers[q.id] = {
+          selected: [pick.title],
+          selectedIds: [pick.id],
+          delegateTo: "",
+          note: ""
+        };
+      }
+    });
+    engine._saveLocal(false);
+    renderSummary();
+    goToStep(CFG.TOTAL_QUESTIONS + 1, false);
+    runPostSubmitVerification();
+  });
+  document.getElementById("btnTestReset").addEventListener("click", () => {
+    try { localStorage.removeItem(engine.storageKey); localStorage.removeItem(CFG.ACTIVE_ID_KEY); } catch (e) {}
+    engine.state = engine._loadLocal();
+    document.getElementById("nameIn").value = "";
+    goToStep(0, false);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  engine = new FinalGapsEngine();
+  buildQuestionScreens();
+  initTestModeUI();
+  document.getElementById("sessionTag").textContent = "Ref: " + engine.sessionId;
+  document.getElementById("nameIn").addEventListener("input", e => {
+    engine.state.name = e.target.value;
+    engine._saveLocal(true);
+    engine._scheduleSync();
+  });
+
+  const hadLocal = Object.keys(engine.state.answers || {}).length > 0;
+  if (hadLocal && engine.state.pendingSync) await engine.flushSync(false);
+  const resumedRemote = await engine.resumeFromServer();
+  if (hadLocal || resumedRemote) {
+    const banner = document.getElementById("recoveryBanner");
+    banner.classList.add("show");
+    setTimeout(() => banner.classList.remove("show"), 4500);
+  }
+
+  document.getElementById("btnNext").addEventListener("click", handleNext);
+  document.getElementById("btnBack").addEventListener("click", () => { engine.flushSync(false); goToStep(currentStep - 1, true); });
+  document.getElementById("btnSkip").addEventListener("click", () => {
+    if (currentStep >= CFG.TOTAL_QUESTIONS) completeAndVerify();
+    else { engine.flushSync(false); goToStep(currentStep + 1, true); }
+  });
+  document.getElementById("btnWA").addEventListener("click", shareWhatsApp);
+  document.getElementById("btnEditAll").addEventListener("click", () => jumpEdit(1));
+  document.getElementById("btnRetryVerify").addEventListener("click", runPostSubmitVerification);
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    const cls = (document.activeElement && document.activeElement.className) || "";
+    if (tag !== "TEXTAREA" && !cls.includes("tile")) {
+      e.preventDefault(); handleNext();
+    } else if (tag === "TEXTAREA" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault(); handleNext();
+    }
+  });
+  window.addEventListener("popstate", e => {
+    if (e.state && e.state.step !== undefined) goToStep(e.state.step, false);
+    else if (currentStep > 0) goToStep(currentStep - 1, false);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && (engine.state.pendingSync || Object.keys(engine.state.answers || {}).length > 0)) engine.flushSync(true);
+  });
+  window.addEventListener("pagehide", () => {
+    if (engine.state.pendingSync || Object.keys(engine.state.answers || {}).length > 0) engine.flushSync(true);
+  });
+  window.addEventListener("offline", () => { document.getElementById("offlineBanner").style.display = "block"; engine.setSaveUI("Saved on device (offline)", "pending"); });
+  window.addEventListener("online", () => { document.getElementById("offlineBanner").style.display = "none"; if (engine.state.pendingSync) engine.flushSync(false); });
+  setInterval(() => { if (navigator.onLine && engine.state.pendingSync) engine.flushSync(false); }, 15000);
+  if (!navigator.onLine) document.getElementById("offlineBanner").style.display = "block";
+
+  window.history.replaceState({ step: engine.state.isCompleted ? CFG.TOTAL_QUESTIONS + 1 : (engine.state.currentStep || 0) }, "", window.location.href);
+  if (engine.state.isCompleted) {
+    renderSummary(); goToStep(CFG.TOTAL_QUESTIONS + 1, false); runPostSubmitVerification();
+  } else {
+    goToStep(engine.state.currentStep || 0, false);
+  }
+});
+</script>
+</body>
+</html>
